@@ -181,3 +181,7 @@ C# のコードを変更した後は、新しい PowerShell で読み込み直�
 | libXft (Linux のみ) | - | 2.3.9 | [LICENSE.libxft.txt](PSTk/runtime/linux-x64/LICENSE.libxft.txt) |
 
 Windows 用は Git for Windows 2.56.1 (MSYS2 ucrt64 ビルド)、Linux と macOS 用は conda-forge から取り込みました。
+
+## ライセンス
+
+PSTk は [MIT ライセンス](LICENSE)で公開しています。上記の同梱ソフトウェアには、それぞれのライセンスが適用されます。

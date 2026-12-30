@@ -3,6 +3,7 @@
     ModuleVersion        = '0.1.0'
     GUID                 = 'df445d93-14cb-4d33-8436-3e18093a1305'
     Author               = 'PSTk contributors'
+    Copyright            = '(c) 2026 PSTk contributors. MIT License.'
     Description          = 'Build GUIs from PowerShell in the style of Python tkinter. Tcl/Tk is included, so nothing else needs to be installed.'
     PowerShellVersion    = '5.1'
     CompatiblePSEditions = @('Desktop', 'Core')

@@ -179,3 +179,7 @@ All files in `PSTk\runtime` are unmodified copies. Include the license files whe
 | libXft (Linux only) | - | 2.3.9 | [LICENSE.libxft.txt](PSTk/runtime/linux-x64/LICENSE.libxft.txt) |
 
 The files for Windows come from Git for Windows 2.56.1 (MSYS2 ucrt64 builds), and those for Linux and macOS from conda-forge.
+
+## License
+
+PSTk is available under the [MIT License](LICENSE). The bundled software listed above has its own licenses.
