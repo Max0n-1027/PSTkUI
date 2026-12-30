@@ -1,8 +1,8 @@
 ﻿# Text editor: menus, shortcuts, scrollbars and file dialogs
 param([string]$Path)
-Import-Module (Join-Path $PSScriptRoot '..\PSTk')
+Import-Module (Join-Path $PSScriptRoot '..\PSTkUI')
 
-$root = New-Tk -Title 'PSTk Editor' -Geometry '900x600'
+$root = New-Tk -Title 'PSTkUI Editor' -Geometry '900x600'
 $state = @{ Path = $null }
 $status = New-TkStringVar
 $fileTypes = [ordered]@{ 'Text' = '*.txt', '*.md', '*.log'; 'PowerShell' = '*.ps1', '*.psm1'; 'All files' = '*.*' }
@@ -22,7 +22,7 @@ Connect-TkScrollbar $horizontal $text
 function Update-Title {
     $file = if ($state.Path) { Split-Path $state.Path -Leaf } else { 'Untitled' }
     $mark = if ($text.EditModified()) { '*' } else { '' }
-    $root.Title("$mark$file - PSTk Editor")
+    $root.Title("$mark$file - PSTkUI Editor")
 }
 
 function Update-Status {
@@ -43,7 +43,7 @@ function Reset-Editor([string]$Content, [string]$NewPath) {
 # Returns $true if it is fine to continue.
 function Confirm-Discard {
     if (-not $text.EditModified()) { return $true }
-    switch (Show-TkMessageBox 'Save the changes?' 'PSTk Editor' -Type yesnocancel -Icon warning) {
+    switch (Show-TkMessageBox 'Save the changes?' 'PSTkUI Editor' -Type yesnocancel -Icon warning) {
         'yes' { Save-Document }
         'no' { $true }
         default { $false }

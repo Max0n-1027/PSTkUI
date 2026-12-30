@@ -1,5 +1,5 @@
 ﻿# Paint: canvas and mouse events
-Import-Module (Join-Path $PSScriptRoot '..\PSTk')
+Import-Module (Join-Path $PSScriptRoot '..\PSTkUI')
 
 $root = New-Tk -Title 'Paint' -Geometry '800x560'
 $pen = @{ Color = '#1f6feb'; X = 0; Y = 0 }

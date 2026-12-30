@@ -54,7 +54,7 @@ function New-TkWidgetCore([string]$Type, [System.Collections.IDictionary]$Bound)
     if ($Bound['Option']) {
         foreach ($entry in $Bound['Option'].GetEnumerator()) { $options["$($entry.Key)".TrimStart('-').ToLowerInvariant()] = $entry.Value }
     }
-    [PSTk.TkWidget]::Create((Resolve-TkMaster $Bound['Master']), $Type, $Bound['Name'], $options)
+    [PSTkUI.TkWidget]::Create((Resolve-TkMaster $Bound['Master']), $Type, $Bound['Name'], $options)
 }
 
 $script:WidgetTemplate = @'
@@ -73,13 +73,13 @@ function New-{Noun} {
         A hashtable of options, such as @{ text = 'OK'; width = 10 }.
     .LINK
         https://www.tcl-lang.org/man/tcl8.6/TkCmd/{Page}.htm
-    .EXTERNALHELP PSTk-help.xml
+    .EXTERNALHELP PSTkUI-help.xml
     #>
     [CmdletBinding(PositionalBinding = $false)]
-    [OutputType([PSTk.{Class}])]
+    [OutputType([PSTkUI.{Class}])]
     param(
         [Parameter(Position = 0)]
-        [PSTk.TkWidget]$Master,
+        [PSTkUI.TkWidget]$Master,
         [string]$Name,
         [System.Collections.IDictionary]$Option
     )

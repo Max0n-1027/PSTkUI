@@ -1,17 +1,17 @@
 ﻿<#
 .SYNOPSIS
-    Generates the Get-Help files PSTk\<culture>\PSTk-help.xml (for developers).
+    Generates the Get-Help files PSTkUI\<culture>\PSTkUI-help.xml (for developers).
 .DESCRIPTION
-    English comes from the comment-based help in PSTk\Functions. Other languages come from tools\help\<culture>.ps1.
+    English comes from the comment-based help in PSTkUI\Functions. Other languages come from tools\help\<culture>.ps1.
     Run this after changing the help or the parameters of a function.
     Fails if a translation is missing or refers to something that does not exist.
 #>
 [CmdletBinding()]
 # The tests write to another folder to check whether the help is up to date.
-param([string]$Destination = (Join-Path (Split-Path $PSScriptRoot -Parent) 'PSTk'))
+param([string]$Destination = (Join-Path (Split-Path $PSScriptRoot -Parent) 'PSTkUI'))
 $ErrorActionPreference = 'Stop'
-$moduleRoot = Join-Path (Split-Path $PSScriptRoot -Parent) 'PSTk'
-$module = Import-Module (Join-Path $moduleRoot 'PSTk.psd1') -Force -PassThru
+$moduleRoot = Join-Path (Split-Path $PSScriptRoot -Parent) 'PSTkUI'
+$module = Import-Module (Join-Path $moduleRoot 'PSTkUI.psd1') -Force -PassThru
 $problems = New-Object System.Collections.ArrayList
 $common = [System.Management.Automation.PSCmdlet]::CommonParameters
 
@@ -155,7 +155,7 @@ if ($problems.Count) { throw ($problems -join "`n") }
 
 foreach ($culture in $documents.Keys) {
     $folder = New-Item -ItemType Directory -Force -Path (Join-Path $Destination $culture)
-    $path = Join-Path $folder.FullName 'PSTk-help.xml'
+    $path = Join-Path $folder.FullName 'PSTkUI-help.xml'
     [IO.File]::WriteAllText($path, $documents[$culture] + "`n", (New-Object System.Text.UTF8Encoding($false)))
     "Updated: $path"
 }

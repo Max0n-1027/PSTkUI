@@ -1,5 +1,5 @@
 ﻿# Process viewer: Treeview, filtering, sorting, a context menu and periodic updates
-Import-Module (Join-Path $PSScriptRoot '..\PSTk')
+Import-Module (Join-Path $PSScriptRoot '..\PSTkUI')
 
 $root = New-Tk -Title 'Processes' -Geometry '760x520'
 $filter = New-TkStringVar

@@ -5,7 +5,7 @@ using System.ComponentModel;
 using System.IO;
 using System.Runtime.InteropServices;
 
-namespace PSTk
+namespace PSTkUI
 {
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     internal delegate int ObjCmdProc(IntPtr clientData, IntPtr interp, int objc, IntPtr objv);

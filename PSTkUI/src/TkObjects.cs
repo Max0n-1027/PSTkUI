@@ -6,7 +6,7 @@ using System.Collections.Specialized;
 using System.Globalization;
 using System.Management.Automation;
 
-namespace PSTk
+namespace PSTkUI
 {
     internal static class TclValue
     {

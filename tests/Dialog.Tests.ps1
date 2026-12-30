@@ -1,8 +1,8 @@
 ﻿# Dialogs, process exit and file formats
 . (Join-Path $PSScriptRoot 'TestHelper.ps1')
 
-if ($onWindows -and -not ('PstkTest.Win32' -as [type])) {
-    Add-Type -Namespace PstkTest -Name Win32 -MemberDefinition @'
+if ($onWindows -and -not ('PstkUITest.Win32' -as [type])) {
+    Add-Type -Namespace PstkUITest -Name Win32 -MemberDefinition @'
 [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern IntPtr FindWindowW(string className, string title);
 [DllImport("user32.dll")] public static extern bool PostMessageW(IntPtr window, uint message, IntPtr wParam, IntPtr lParam);
 '@
@@ -18,10 +18,10 @@ function Start-DialogResponse([string]$Title, [int]$ButtonId, [string]$ButtonTex
             $found = $false
             foreach ($i in 1..100) {
                 Start-Sleep -Milliseconds 150
-                $window = [PstkTest.Win32]::FindWindowW('#32770', $Title)
+                $window = [PstkUITest.Win32]::FindWindowW('#32770', $Title)
                 if ($window -ne [IntPtr]::Zero) {
                     $found = $true
-                    $null = [PstkTest.Win32]::PostMessageW($window, 0x111, [IntPtr]$ButtonId, [IntPtr]::Zero)
+                    $null = [PstkUITest.Win32]::PostMessageW($window, 0x111, [IntPtr]$ButtonId, [IntPtr]::Zero)
                 }
                 elseif ($found) { return }
             }
@@ -30,37 +30,37 @@ function Start-DialogResponse([string]$Title, [int]$ButtonId, [string]$ButtonTex
 }
 
 Test-Case 'Message boxes work with and without a window' {
-    Start-DialogResponse "PSTk テスト 1 $PID" 6 'Yes'
-    Assert-Equal (Show-TkMessageBox '続けますか?' "PSTk テスト 1 $PID" -Type yesno) 'yes'
-    Assert-True ($null -eq [PSTk.TkApp]::Default) 'the temporary window still exists'
+    Start-DialogResponse "PSTkUI テスト 1 $PID" 6 'Yes'
+    Assert-Equal (Show-TkMessageBox '続けますか?' "PSTkUI テスト 1 $PID" -Type yesno) 'yes'
+    Assert-True ($null -eq [PSTkUI.TkApp]::Default) 'the temporary window still exists'
     $root = New-Tk
-    Start-DialogResponse "PSTk テスト 2 $PID" 2 'OK'
-    Assert-Equal @(Show-TkMessageBox '保存しました' "PSTk テスト 2 $PID" -Detail '補足').Count 0
+    Start-DialogResponse "PSTkUI テスト 2 $PID" 2 'OK'
+    Assert-Equal @(Show-TkMessageBox '保存しました' "PSTkUI テスト 2 $PID" -Detail '補足').Count 0
     Assert-True $root.WinfoExists()
 }
 
 Test-Case 'File and color dialogs return nothing when cancelled' {
     $root = New-Tk
-    Start-DialogResponse "PSTk 開く $PID" 2 'Cancel'
-    Assert-Equal @(Show-TkOpenFileDialog -Title "PSTk 開く $PID" -InitialDirectory $env:SystemRoot -FileType ([ordered]@{ '画像' = '*.png', '*.gif'; 'すべて' = '*.*' })).Count 0
-    Start-DialogResponse "PSTk 複数 $PID" 2 'Cancel'
-    Assert-Equal @(Show-TkOpenFileDialog -Title "PSTk 複数 $PID" -Multiple).Count 0
-    Start-DialogResponse "PSTk 保存 $PID" 2 'Cancel'
-    Assert-Equal @(Show-TkSaveFileDialog -Title "PSTk 保存 $PID" -DefaultExtension '.txt' -FileType @{ 'テキスト' = '*.txt' }).Count 0
-    Start-DialogResponse "PSTk 色 $PID" 2 'Cancel'
-    Assert-Equal @(Show-TkColorDialog -Title "PSTk 色 $PID" -InitialColor '#112233').Count 0
+    Start-DialogResponse "PSTkUI 開く $PID" 2 'Cancel'
+    Assert-Equal @(Show-TkOpenFileDialog -Title "PSTkUI 開く $PID" -InitialDirectory $env:SystemRoot -FileType ([ordered]@{ '画像' = '*.png', '*.gif'; 'すべて' = '*.*' })).Count 0
+    Start-DialogResponse "PSTkUI 複数 $PID" 2 'Cancel'
+    Assert-Equal @(Show-TkOpenFileDialog -Title "PSTkUI 複数 $PID" -Multiple).Count 0
+    Start-DialogResponse "PSTkUI 保存 $PID" 2 'Cancel'
+    Assert-Equal @(Show-TkSaveFileDialog -Title "PSTkUI 保存 $PID" -DefaultExtension '.txt' -FileType @{ 'テキスト' = '*.txt' }).Count 0
+    Start-DialogResponse "PSTkUI 色 $PID" 2 'Cancel'
+    Assert-Equal @(Show-TkColorDialog -Title "PSTkUI 色 $PID" -InitialColor '#112233').Count 0
 }
 
 Test-Case 'The save dialog returns a path in the format of the platform' {
     $root = New-Tk
-    $name = "pstk-$PID-保存.txt"
-    Start-DialogResponse "PSTk 保存先 $PID" 1 'Save'
-    $path = Show-TkSaveFileDialog -Title "PSTk 保存先 $PID" -InitialDirectory ([IO.Path]::GetTempPath()) -InitialFile $name
+    $name = "pstkui-$PID-保存.txt"
+    Start-DialogResponse "PSTkUI 保存先 $PID" 1 'Save'
+    $path = Show-TkSaveFileDialog -Title "PSTkUI 保存先 $PID" -InitialDirectory ([IO.Path]::GetTempPath()) -InitialFile $name
     Assert-Equal $path (Join-Path ([IO.Path]::GetTempPath()) $name)
 }
 
 Test-Case 'File types are converted to the format of Tk' {
-    $module = Get-Module PSTk
+    $module = Get-Module PSTkUI
     $list = & $module { ConvertTo-TkFileType ([ordered]@{ 'A B' = '*.txt', 'md', '.log'; 'All' = '*.*' }) }
     $root = New-Tk
     Assert-Equal $root.App.Call('join', @($list, '/')[0], '/') '{A B} {.txt .md .log}/All *'
@@ -72,8 +72,8 @@ Test-Case 'Input dialog' {
         param([string]$Text, [string]$Key)
         $root = $root   # GetNewClosure only captures variables of the current scope
         $null = $root.After(300, {
-                $window = $root.WinfoChildren() | Where-Object { $_ -is [PSTk.TkToplevel] }
-                $entry = $window.WinfoChildren()[0].WinfoChildren() | Where-Object { $_ -is [PSTk.TkEntry] }
+                $window = $root.WinfoChildren() | Where-Object { $_ -is [PSTkUI.TkToplevel] }
+                $entry = $window.WinfoChildren()[0].WinfoChildren() | Where-Object { $_ -is [PSTkUI.TkEntry] }
                 if ($Text) { $entry.Set($Text) }
                 $entry.FocusForce()
                 $window.EventGenerate($Key)
@@ -131,7 +131,7 @@ Test-Case 'The runtimes for all platforms are complete and include their license
     $files['osx-arm64'] = $files['osx-x64']
     foreach ($platform in $files.Keys) {
         foreach ($name in $files[$platform] + @('lib/tcl8.6/init.tcl', 'lib/tk8.6/tk.tcl', 'LICENSE.tcltk.txt', 'LICENSE.zlib.txt')) {
-            Assert-True (Test-Path -LiteralPath (Join-Path $PSScriptRoot "../PSTk/runtime/$platform/$name")) "$platform/$name"
+            Assert-True (Test-Path -LiteralPath (Join-Path $PSScriptRoot "../PSTkUI/runtime/$platform/$name")) "$platform/$name"
         }
     }
 }

@@ -1,8 +1,8 @@
-# PSTk guide
+# PSTkUI guide
 
 [日本語](guide.ja.md) | [Back to the README](../README.md)
 
-This guide explains how to build GUIs with PSTk, starting with your first window. You do not need to know Tk or tkinter.
+This guide explains how to build GUIs with PSTkUI, starting with your first window. You do not need to know Tk or tkinter.
 
 **About the examples**: Examples that contain `New-Tk` run as they are. The others are excerpts and assume that `$root` contains a window.
 
@@ -14,13 +14,13 @@ This guide explains how to build GUIs with PSTk, starting with your first window
 
 ## Setup
 
-After copying the `PSTk` folder as described in the [README](../README.md#getting-started), this line is all you need.
+After copying the `PSTkUI` folder as described in the [README](../README.md#getting-started), this line is all you need.
 
 ```powershell
-Import-Module PSTk
+Import-Module PSTkUI
 ```
 
-To use the module without copying it, give the location of the folder, as in `Import-Module C:\Tools\PSTk`. The examples below omit this line.
+To use the module without copying it, give the location of the folder, as in `Import-Module C:\Tools\PSTkUI`. The examples below omit this line.
 
 > **On Windows PowerShell 5.1**: Save scripts that contain characters such as `é` or `日` as "UTF-8 with BOM". Without the BOM, these characters are garbled.
 
@@ -700,12 +700,12 @@ An error in the code of a button or similar does not end the application. The co
 ## Learning more
 
 ```powershell
-Get-Command -Module PSTk                 # List the functions
+Get-Command -Module PSTkUI                 # List the functions
 Get-Help Show-TkOpenFileDialog -Full     # Show how to use a function
 $root | Get-Member -MemberType Method    # List the methods of a widget
 ```
 
-- The [Tk manual](https://www.tcl-lang.org/man/tcl8.6/TkCmd/contents.htm) explains the options of the widgets. Parameters in PSTk have the same names as the options in Tk.
+- The [Tk manual](https://www.tcl-lang.org/man/tcl8.6/TkCmd/contents.htm) explains the options of the widgets. Parameters in PSTkUI have the same names as the options in Tk.
 - Information about tkinter is useful as well. See the [table in the README](../README.md#coming-from-tkinter) for how to translate it.
 - For features without a dedicated method, call Tk directly with `$text.Call('yview', 'moveto', 0.5)` or `$root.Eval('Tcl script')`.
 - The [examples](../examples) folder contains complete applications.

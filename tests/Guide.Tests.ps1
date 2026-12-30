@@ -15,7 +15,7 @@ function Get-GuideCode([string]$Text) {
 }
 
 # Replaces the dialogs with functions that accept the same parameters but answer immediately.
-$folder = Join-Path ([IO.Path]::GetTempPath()) "pstk-guide-$PID"
+$folder = Join-Path ([IO.Path]::GetTempPath()) "pstkui-guide-$PID"
 $answers = @{
     'Show-TkMessageBox'      = { if ($Type -like 'yesno*') { 'yes' } elseif ($Type -ne 'ok') { 'ok' } }
     'Show-TkInputDialog'     = { 'answer' }
@@ -44,16 +44,16 @@ $expected = @{
 
 function Get-VisibleButton($Widget) {
     foreach ($child in $Widget.WinfoChildren()) {
-        if ($child -is [PSTk.TkButton] -and $child.WinfoViewable()) { $child }
-        elseif ($child -isnot [PSTk.TkToplevel]) { Get-VisibleButton $child }
+        if ($child -is [PSTkUI.TkButton] -and $child.WinfoViewable()) { $child }
+        elseif ($child -isnot [PSTkUI.TkToplevel]) { Get-VisibleButton $child }
     }
 }
 
 function Invoke-AllButtons($Root) {
     # Answers the windows opened by the buttons.
     $null = $Root.After(400, {
-            foreach ($window in @($Root.WinfoChildren() | Where-Object { $_ -is [PSTk.TkToplevel] })) {
-                $window.WinfoChildren() | Where-Object { $_ -is [PSTk.TkEntry] } | ForEach-Object { $_.Set('answer') }
+            foreach ($window in @($Root.WinfoChildren() | Where-Object { $_ -is [PSTkUI.TkToplevel] })) {
+                $window.WinfoChildren() | Where-Object { $_ -is [PSTkUI.TkEntry] } | ForEach-Object { $_.Set('answer') }
                 Get-VisibleButton $window | ForEach-Object { $null = $_.Invoke() }
             }
         })
@@ -72,7 +72,7 @@ function Invoke-GuideLoop($Root) {
         $Root.Destroy()
     }
     $null = $Root.After(50, { Invoke-AllButtons $Root; if ($Root.WinfoExists()) { & $finish } })
-    PSTk\Start-TkMainLoop $Root
+    PSTkUI\Start-TkMainLoop $Root
     if ($guideErrors.Count) { throw "$($guideErrors[0]) $($guideErrors[0].InvocationInfo.PositionMessage)" }
 }
 Set-Alias Start-TkMainLoop Invoke-GuideLoop -Scope Global
@@ -81,7 +81,7 @@ Set-Alias Start-TkMainLoop Invoke-GuideLoop -Scope Global
 function Invoke-GuideChapter($GuideBlocks) {
     $root = $null
     foreach ($guideBlock in $GuideBlocks) {
-        if ($guideBlock.Code -match 'New-Tk ') { [PSTk.TkApp]::DestroyAll() }
+        if ($guideBlock.Code -match 'New-Tk ') { [PSTkUI.TkApp]::DestroyAll() }
         elseif (-not $root -or -not $root.WinfoExists()) { $root = New-Tk }
         if ($root -and $root.WinfoExists()) { $blockErrors = Watch-CallbackError $root }
         try {
@@ -141,7 +141,7 @@ Test-Case 'All functions and links in the guides exist' {
     }
     foreach ($file in $guides.Keys) {
         foreach ($match in [regex]::Matches($guides[$file], '\b(New|Set|Get|Show|Start|Connect)-(Tk|Ttk)\w+')) {
-            Assert-True (Get-Command $match.Value -Module PSTk -ErrorAction SilentlyContinue) "$file : $($match.Value)"
+            Assert-True (Get-Command $match.Value -Module PSTkUI -ErrorAction SilentlyContinue) "$file : $($match.Value)"
         }
         foreach ($match in [regex]::Matches($guides[$file], '\]\((?!https?:)([^)#]*)#?([^)]*)\)')) {
             $target = if ($match.Groups[1].Value) { Join-Path $docs $match.Groups[1].Value } else { Join-Path $docs $file }

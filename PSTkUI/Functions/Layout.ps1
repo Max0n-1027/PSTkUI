@@ -36,12 +36,12 @@ function Set-TkPack {
         $name = New-TtkEntry $root | Set-TkPack -Fill x -PadX 10 -PassThru
     .LINK
         https://www.tcl-lang.org/man/tcl8.6/TkCmd/pack.htm
-    .EXTERNALHELP ..\PSTk-help.xml
+    .EXTERNALHELP ..\PSTkUI-help.xml
     #>
     [CmdletBinding(PositionalBinding = $false)]
     param(
         [Parameter(Mandatory = $true, ValueFromPipeline = $true)]
-        [PSTk.TkWidget]$Widget,
+        [PSTkUI.TkWidget]$Widget,
         [ValidateSet('top', 'bottom', 'left', 'right')]
         [string]$Side,
         [ValidateSet('none', 'x', 'y', 'both')]
@@ -53,9 +53,9 @@ function Set-TkPack {
         [object]$PadY,
         [object]$IPadX,
         [object]$IPadY,
-        [PSTk.TkWidget]$Before,
-        [PSTk.TkWidget]$After,
-        [PSTk.TkWidget]$In,
+        [PSTkUI.TkWidget]$Before,
+        [PSTkUI.TkWidget]$After,
+        [PSTkUI.TkWidget]$In,
         [switch]$PassThru
     )
     process {
@@ -103,12 +103,12 @@ function Set-TkGrid {
         $root.GridColumnConfigure(1, @{ weight = 1 })
     .LINK
         https://www.tcl-lang.org/man/tcl8.6/TkCmd/grid.htm
-    .EXTERNALHELP ..\PSTk-help.xml
+    .EXTERNALHELP ..\PSTkUI-help.xml
     #>
     [CmdletBinding(PositionalBinding = $false)]
     param(
         [Parameter(Mandatory = $true, ValueFromPipeline = $true)]
-        [PSTk.TkWidget]$Widget,
+        [PSTkUI.TkWidget]$Widget,
         [Parameter(Position = 0)]
         [int]$Row,
         [Parameter(Position = 1)]
@@ -120,7 +120,7 @@ function Set-TkGrid {
         [object]$PadY,
         [object]$IPadX,
         [object]$IPadY,
-        [PSTk.TkWidget]$In,
+        [PSTkUI.TkWidget]$In,
         [switch]$PassThru
     )
     process {
@@ -166,12 +166,12 @@ function Set-TkPlace {
         New-TtkButton $root -Text 'Center' | Set-TkPlace -RelX 0.5 -RelY 0.5 -Anchor center
     .LINK
         https://www.tcl-lang.org/man/tcl8.6/TkCmd/place.htm
-    .EXTERNALHELP ..\PSTk-help.xml
+    .EXTERNALHELP ..\PSTkUI-help.xml
     #>
     [CmdletBinding(PositionalBinding = $false)]
     param(
         [Parameter(Mandatory = $true, ValueFromPipeline = $true)]
-        [PSTk.TkWidget]$Widget,
+        [PSTkUI.TkWidget]$Widget,
         [object]$X,
         [object]$Y,
         [double]$RelX,
@@ -182,7 +182,7 @@ function Set-TkPlace {
         [double]$RelHeight,
         [ValidateSet('n', 'ne', 'e', 'se', 's', 'sw', 'w', 'nw', 'center')]
         [string]$Anchor,
-        [PSTk.TkWidget]$In,
+        [PSTkUI.TkWidget]$In,
         [switch]$PassThru
     )
     process {
@@ -208,14 +208,14 @@ function Connect-TkScrollbar {
         $text = New-TkText $root | Set-TkPack -Side left -Fill both -Expand -PassThru
         $bar = New-TtkScrollbar $root | Set-TkPack -Side right -Fill y -PassThru
         Connect-TkScrollbar $bar $text
-    .EXTERNALHELP ..\PSTk-help.xml
+    .EXTERNALHELP ..\PSTkUI-help.xml
     #>
     [CmdletBinding()]
     param(
         [Parameter(Mandatory = $true, Position = 0)]
-        [PSTk.TkScrollbar]$Scrollbar,
+        [PSTkUI.TkScrollbar]$Scrollbar,
         [Parameter(Mandatory = $true, Position = 1)]
-        [PSTk.TkWidget]$Widget
+        [PSTkUI.TkWidget]$Widget
     )
     try {
         $axis = if ($Scrollbar.Cget('orient') -eq 'horizontal') { 'x' } else { 'y' }

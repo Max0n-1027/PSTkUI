@@ -1,8 +1,8 @@
 ﻿# Widgets, layout, events, images, fonts and styles
 . (Join-Path $PSScriptRoot 'TestHelper.ps1')
 
-$moduleRoot = Join-Path $PSScriptRoot '..\PSTk'
-$constructors = Get-Command -Module PSTk -Name New-Tk*, New-Ttk* |
+$moduleRoot = Join-Path $PSScriptRoot '..\PSTkUI'
+$constructors = Get-Command -Module PSTkUI -Name New-Tk*, New-Ttk* |
     Where-Object { $_.Name -notin 'New-Tk', 'New-TkPhotoImage', 'New-TkFont' -and $_.Name -notlike '*Var' }
 
 Test-Case 'All widgets can be created' {
@@ -22,7 +22,7 @@ Test-Case 'The parameter lists match the bundled Tk' {
     # The list comes from the runtime for Windows. All patch levels of 8.6 have the same options.
     if ($onWindows) { Assert-Equal $data.TkVersion $root.App.PatchLevel }
     foreach ($type in $data.Option.Keys) {
-        $widget = [PSTk.TkWidget]::Create($root, $type, $null, @{})
+        $widget = [PSTkUI.TkWidget]::Create($root, $type, $null, @{})
         $actual = @($widget.Configure().Keys) | Sort-Object
         Assert-Equal ($data.Option[$type].ToLowerInvariant().Split(' ') | Sort-Object) $actual
     }
@@ -304,7 +304,7 @@ Test-Case 'Images: file, bytes and Base64' {
     $base64 = 'iVBORw0KGgoAAAANSUhEUgAAAAIAAAADCAYAAAC56t6BAAAADUlEQVR4nGP4z8DwHwAFAAH/iZk9HQAAAABJRU5ErkJggg=='
     $image = New-TkPhotoImage -Width 4 -Height 3
     $image.Put('red', 0, 0, 4, 3)
-    $folder = Join-Path ([IO.Path]::GetTempPath()) "pstk 画像 $PID"
+    $folder = Join-Path ([IO.Path]::GetTempPath()) "pstkui 画像 $PID"
     $null = New-Item -ItemType Directory -Path $folder
     try {
         Push-Location $folder

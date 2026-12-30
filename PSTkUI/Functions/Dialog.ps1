@@ -1,9 +1,9 @@
 ﻿# Standard dialogs. They also work on their own, without calling New-Tk first.
 
 # Runs Action with a parent window. If there is no window, a hidden one is created temporarily.
-function Invoke-WithDialogParent([PSTk.TkWidget]$Parent, [scriptblock]$Action) {
+function Invoke-WithDialogParent([PSTkUI.TkWidget]$Parent, [scriptblock]$Action) {
     if ($Parent) { return & $Action $Parent }
-    $app = [PSTk.TkApp]::Default
+    $app = [PSTkUI.TkApp]::Default
     if ($app) { return & $Action $app.Root }
     $root = New-Tk
     try {
@@ -67,7 +67,7 @@ function Show-TkMessageBox {
         Show-TkMessageBox 'Saved.'
     .EXAMPLE
         if ((Show-TkMessageBox 'Delete this item?' -Type yesno -Icon warning) -eq 'yes') { 'Deleting' }
-    .EXTERNALHELP ..\PSTk-help.xml
+    .EXTERNALHELP ..\PSTkUI-help.xml
     #>
     [CmdletBinding(PositionalBinding = $false)]
     [OutputType([string])]
@@ -84,7 +84,7 @@ function Show-TkMessageBox {
         [string]$Icon = 'info',
         [ValidateSet('ok', 'cancel', 'yes', 'no', 'retry', 'abort', 'ignore')]
         [string]$Default,
-        [PSTk.TkWidget]$Parent
+        [PSTkUI.TkWidget]$Parent
     )
     try {
         $options = Select-TkOption $PSBoundParameters 'Message', 'Title', 'Detail', 'Default'
@@ -120,7 +120,7 @@ function Show-TkOpenFileDialog {
         The parent window. If omitted, the first window created is used.
     .EXAMPLE
         $path = Show-TkOpenFileDialog -FileType ([ordered]@{ 'Images' = '*.png', '*.gif'; 'All files' = '*.*' })
-    .EXTERNALHELP ..\PSTk-help.xml
+    .EXTERNALHELP ..\PSTkUI-help.xml
     #>
     [CmdletBinding()]
     [OutputType([string])]
@@ -130,7 +130,7 @@ function Show-TkOpenFileDialog {
         [string]$InitialFile,
         [System.Collections.IDictionary]$FileType,
         [switch]$Multiple,
-        [PSTk.TkWidget]$Parent
+        [PSTkUI.TkWidget]$Parent
     )
     try {
         $options = Select-TkOption $PSBoundParameters 'Title', 'InitialFile', 'Multiple'
@@ -168,7 +168,7 @@ function Show-TkSaveFileDialog {
         The parent window. If omitted, the first window created is used.
     .EXAMPLE
         $path = Show-TkSaveFileDialog -DefaultExtension '.txt' -FileType @{ 'Text' = '*.txt' }
-    .EXTERNALHELP ..\PSTk-help.xml
+    .EXTERNALHELP ..\PSTkUI-help.xml
     #>
     [CmdletBinding()]
     [OutputType([string])]
@@ -178,7 +178,7 @@ function Show-TkSaveFileDialog {
         [string]$InitialFile,
         [System.Collections.IDictionary]$FileType,
         [string]$DefaultExtension,
-        [PSTk.TkWidget]$Parent
+        [PSTkUI.TkWidget]$Parent
     )
     try {
         $options = Select-TkOption $PSBoundParameters 'Title', 'InitialFile', 'DefaultExtension'
@@ -209,7 +209,7 @@ function Show-TkDirectoryDialog {
         The parent window. If omitted, the first window created is used.
     .EXAMPLE
         $folder = Show-TkDirectoryDialog -MustExist
-    .EXTERNALHELP ..\PSTk-help.xml
+    .EXTERNALHELP ..\PSTkUI-help.xml
     #>
     [CmdletBinding()]
     [OutputType([string])]
@@ -217,7 +217,7 @@ function Show-TkDirectoryDialog {
         [string]$Title,
         [string]$InitialDirectory,
         [switch]$MustExist,
-        [PSTk.TkWidget]$Parent
+        [PSTkUI.TkWidget]$Parent
     )
     try {
         $options = Select-TkOption $PSBoundParameters 'Title', 'MustExist'
@@ -245,14 +245,14 @@ function Show-TkColorDialog {
         The parent window. If omitted, the first window created is used.
     .EXAMPLE
         $color = Show-TkColorDialog -InitialColor '#1f6feb'
-    .EXTERNALHELP ..\PSTk-help.xml
+    .EXTERNALHELP ..\PSTkUI-help.xml
     #>
     [CmdletBinding()]
     [OutputType([string])]
     param(
         [string]$Title,
         [string]$InitialColor,
-        [PSTk.TkWidget]$Parent
+        [PSTkUI.TkWidget]$Parent
     )
     try {
         $options = Select-TkOption $PSBoundParameters 'Title', 'InitialColor'
@@ -285,7 +285,7 @@ function Show-TkInputDialog {
         The parent window. If omitted, the first window created is used.
     .EXAMPLE
         $name = Show-TkInputDialog 'Enter your name'
-    .EXTERNALHELP ..\PSTk-help.xml
+    .EXTERNALHELP ..\PSTkUI-help.xml
     #>
     [CmdletBinding(PositionalBinding = $false)]
     [OutputType([string])]
@@ -293,10 +293,10 @@ function Show-TkInputDialog {
         [Parameter(Mandatory = $true, Position = 0)]
         [string]$Prompt,
         [Parameter(Position = 1)]
-        [string]$Title = [PSTk.Messages]::Get('InputDialogTitle'),
+        [string]$Title = [PSTkUI.Messages]::Get('InputDialogTitle'),
         [string]$Default = '',
         [switch]$Mask,
-        [PSTk.TkWidget]$Parent
+        [PSTkUI.TkWidget]$Parent
     )
     try {
         Invoke-WithDialogParent $Parent {
@@ -317,9 +317,9 @@ function Show-TkInputDialog {
 
             $accept = { $state.Value = $entry.Get(); $window.Destroy() }
             $cancel = { $window.Destroy() }
-            New-TtkButton $body -Text ([PSTk.Messages]::Get('ButtonOK')) -Command $accept -Default active |
+            New-TtkButton $body -Text ([PSTkUI.Messages]::Get('ButtonOK')) -Command $accept -Default active |
                 Set-TkGrid 2 0 -Sticky e -PadX @(0, 6)
-            New-TtkButton $body -Text ([PSTk.Messages]::Get('ButtonCancel')) -Command $cancel | Set-TkGrid 2 1 -Sticky e
+            New-TtkButton $body -Text ([PSTkUI.Messages]::Get('ButtonCancel')) -Command $cancel | Set-TkGrid 2 1 -Sticky e
             $body.GridColumnConfigure(0, @{ weight = 1 })
             $window.Bind('<Return>', $accept)
             $window.Bind('<Escape>', $cancel)

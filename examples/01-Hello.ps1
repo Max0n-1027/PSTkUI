@@ -1,7 +1,7 @@
 ﻿# The smallest example: labels and a button
-Import-Module (Join-Path $PSScriptRoot '..\PSTk')
+Import-Module (Join-Path $PSScriptRoot '..\PSTkUI')
 
-$root = New-Tk -Title 'Hello PSTk' -Geometry '360x180'
+$root = New-Tk -Title 'Hello PSTkUI' -Geometry '360x180'
 
 $count = New-TkIntVar 0
 New-TtkLabel $root -Text 'Number of clicks' | Set-TkPack -PadY @(24, 4)

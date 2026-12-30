@@ -20,10 +20,10 @@ function New-TkPhotoImage {
     .EXAMPLE
         $logo = New-TkPhotoImage .\logo.png
         New-TkLabel $root -Image $logo | Set-TkPack
-    .EXTERNALHELP ..\PSTk-help.xml
+    .EXTERNALHELP ..\PSTkUI-help.xml
     #>
     [CmdletBinding(DefaultParameterSetName = 'File', PositionalBinding = $false)]
-    [OutputType([PSTk.TkPhotoImage])]
+    [OutputType([PSTkUI.TkPhotoImage])]
     param(
         [Parameter(Mandatory = $true, Position = 0, ParameterSetName = 'File')]
         [string]$File,
@@ -33,13 +33,13 @@ function New-TkPhotoImage {
         [int]$Width,
         [Parameter(Mandatory = $true, ParameterSetName = 'Blank')]
         [int]$Height,
-        [PSTk.TkWidget]$Master
+        [PSTkUI.TkWidget]$Master
     )
     try {
         $options = Select-TkOption $PSBoundParameters 'File', 'Data', 'Width', 'Height'
         # The current directory of Tcl differs from the PowerShell location, so pass an absolute path.
         if ($File) { $options['File'] = $PSCmdlet.GetUnresolvedProviderPathFromPSPath($File) }
-        New-Object PSTk.TkPhotoImage (Resolve-TkMaster $Master), $options
+        New-Object PSTkUI.TkPhotoImage (Resolve-TkMaster $Master), $options
     }
     catch { $PSCmdlet.ThrowTerminatingError((ConvertTo-TkErrorRecord $_)) }
 }
@@ -70,10 +70,10 @@ function New-TkFont {
     .EXAMPLE
         $title = New-TkFont -Family 'Segoe UI' -Size 18 -Weight bold
         New-TkLabel $root -Text 'Heading' -Font $title | Set-TkPack
-    .EXTERNALHELP ..\PSTk-help.xml
+    .EXTERNALHELP ..\PSTkUI-help.xml
     #>
     [CmdletBinding(PositionalBinding = $false)]
-    [OutputType([PSTk.TkFont])]
+    [OutputType([PSTkUI.TkFont])]
     param(
         [Parameter(Position = 0)]
         [string]$Family,
@@ -86,11 +86,11 @@ function New-TkFont {
         [switch]$Underline,
         [switch]$Overstrike,
         [string]$Name,
-        [PSTk.TkWidget]$Master
+        [PSTkUI.TkWidget]$Master
     )
     try {
         $options = Select-TkOption $PSBoundParameters 'Family', 'Size', 'Weight', 'Slant', 'Underline', 'Overstrike'
-        New-Object PSTk.TkFont (Resolve-TkMaster $Master), $Name, $options
+        New-Object PSTkUI.TkFont (Resolve-TkMaster $Master), $Name, $options
     }
     catch { $PSCmdlet.ThrowTerminatingError((ConvertTo-TkErrorRecord $_)) }
 }
@@ -109,22 +109,22 @@ function Get-TkFont {
         A widget of the target window. If omitted, the first window created is used.
     .EXAMPLE
         (Get-TkFont TkDefaultFont).Configure(@{ family = 'Segoe UI'; size = 11 })
-    .EXTERNALHELP ..\PSTk-help.xml
+    .EXTERNALHELP ..\PSTkUI-help.xml
     #>
     [CmdletBinding(DefaultParameterSetName = 'Name', PositionalBinding = $false)]
-    [OutputType([PSTk.TkFont], ParameterSetName = 'Name')]
+    [OutputType([PSTkUI.TkFont], ParameterSetName = 'Name')]
     [OutputType([string], ParameterSetName = 'List')]
     param(
         [Parameter(Position = 0, ParameterSetName = 'Name')]
         [string]$Name = 'TkDefaultFont',
         [Parameter(Mandatory = $true, ParameterSetName = 'List')]
         [switch]$ListFamily,
-        [PSTk.TkWidget]$Master
+        [PSTkUI.TkWidget]$Master
     )
     try {
         $parent = Resolve-TkMaster $Master
         if ($ListFamily) { $parent.App.CallList('font', 'families') | Sort-Object -Unique }
-        else { New-Object PSTk.TkFont $parent, $Name, $null }
+        else { New-Object PSTkUI.TkFont $parent, $Name, $null }
     }
     catch { $PSCmdlet.ThrowTerminatingError((ConvertTo-TkErrorRecord $_)) }
 }

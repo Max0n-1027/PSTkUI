@@ -1,4 +1,4 @@
-# PSTk
+# PSTkUI
 
 [日本語](README.ja.md)
 
@@ -21,7 +21,7 @@ Build GUIs from PowerShell with Tk, in the style of Python's tkinter.
 ## Getting started
 
 ```powershell
-Import-Module ./PSTk
+Import-Module ./PSTkUI
 
 $root = New-Tk -Title 'Hello' -Geometry '300x120'
 $name = New-TkStringVar 'world'
@@ -34,7 +34,7 @@ New-TtkButton $root -Text 'Greet' -Command {
 Start-TkMainLoop $root
 ```
 
-To make `Import-Module PSTk` work from anywhere, copy the `PSTk` folder to one of these locations.
+To make `Import-Module PSTkUI` work from anywhere, copy the `PSTkUI` folder to one of these locations.
 
 | Version | Location |
 |---|---|
@@ -52,7 +52,7 @@ The [guide](docs/guide.md) explains widgets, layout, events, dialogs and more, w
 
 ## Coming from tkinter
 
-| tkinter | PSTk |
+| tkinter | PSTkUI |
 |---|---|
 | `root = tk.Tk()` | `$root = New-Tk` |
 | `tk.Button(root, text="OK", command=f)` | `New-TkButton $root -Text 'OK' -Command { ... }` |
@@ -72,7 +72,7 @@ The [guide](docs/guide.md) explains widgets, layout, events, dialogs and more, w
 - Add `-PassThru` to functions such as `Set-TkPack` to store the widget in a variable.
 - For features without a dedicated method, use `$widget.Call('subcommand', arguments...)` or `$root.Eval('Tcl script')`.
 
-Run `Get-Command -Module PSTk` to list the functions, and `Get-Help New-Tk -Full` to see how to use one.
+Run `Get-Command -Module PSTkUI` to list the functions, and `Get-Help New-Tk -Full` to see how to use one.
 
 ## Callbacks
 
@@ -113,12 +113,12 @@ Error messages from Tk itself are always in English. On Windows and macOS, the o
 - **Mouse wheel.** On Linux, bind `<Button-4>` (up) and `<Button-5>` (down) instead of `<MouseWheel>`.
 - **Menu bar.** On macOS, it appears at the top of the screen.
 - **Process.** On Linux and macOS, Tk runs in a separate process named `tclsh8.6`, which ends with the last window. macOS requires this, because it only allows windows on the main thread of a process.
-- **Downloads on macOS.** If you downloaded the module with a browser, macOS may block the bundled Tcl/Tk. If you trust the source, run `xattr -dr com.apple.quarantine <path to PSTk>`.
+- **Downloads on macOS.** If you downloaded the module with a browser, macOS may block the bundled Tcl/Tk. If you trust the source, run `xattr -dr com.apple.quarantine <path to PSTkUI>`.
 
 On platforms without a bundled Tcl/Tk, such as Alpine Linux, you can use an installed Tcl/Tk 8.6. Set the environment variable before importing the module.
 
 ```powershell
-$env:PSTK_TCLSH = '/usr/bin/tclsh8.6'
+$env:PSTKUI_TCLSH = '/usr/bin/tclsh8.6'
 ```
 
 ## Examples
@@ -147,15 +147,15 @@ $env:PSTK_TCLSH = '/usr/bin/tclsh8.6'
 
 This runs all tests in parallel and needs no additional modules. On Windows, it covers both 5.1 and 7.x. Some small windows appear during the tests and close by themselves.
 
-To test the separate process on Windows, set `PSTK_TCLSH` to `C:\Program Files\Git\ucrt64\bin\tclsh86.exe` of Git for Windows first.
+To test the separate process on Windows, set `PSTKUI_TCLSH` to `C:\Program Files\Git\ucrt64\bin\tclsh86.exe` of Git for Windows first.
 
 | Location | Content |
 |---|---|
-| `PSTk\src` | C# code that calls Tcl/Tk. It is compiled when the module is imported. Use C# 5 syntax to support 5.1. `NativeEngine.cs` is for Windows. `ProcessEngine.cs` and `host.tcl` are for Linux and macOS. |
-| `PSTk\Functions` | The exported functions and their English help |
-| `PSTk\en-US`, `PSTk\ja-JP` | Messages (`PSTk.Messages.psd1`) and generated help (`PSTk-help.xml`). `ja.msg` translates the dialogs of Tk on Linux. |
-| `PSTk\Data` | Options of each widget (generated) |
-| `PSTk\runtime` | The bundled Tcl/Tk |
+| `PSTkUI\src` | C# code that calls Tcl/Tk. It is compiled when the module is imported. Use C# 5 syntax to support 5.1. `NativeEngine.cs` is for Windows. `ProcessEngine.cs` and `host.tcl` are for Linux and macOS. |
+| `PSTkUI\Functions` | The exported functions and their English help |
+| `PSTkUI\en-US`, `PSTkUI\ja-JP` | Messages (`PSTkUI.Messages.psd1`) and generated help (`PSTkUI-help.xml`). `ja.msg` translates the dialogs of Tk on Linux. |
+| `PSTkUI\Data` | Options of each widget (generated) |
+| `PSTkUI\runtime` | The bundled Tcl/Tk |
 | `docs` | The guide in both languages. The tests run its code and check that both versions match, so change them together. |
 | `tools\help\ja-JP.ps1` | Japanese translation of the help |
 | `tools\Update-Help.ps1` | Regenerates the help. Run it after changing help texts or parameters. |
@@ -166,20 +166,20 @@ To test the separate process on Windows, set `PSTK_TCLSH` to `C:\Program Files\G
 
 After changing the C# code, import the module in a new PowerShell session.
 
-To add a language, create `PSTk\<culture>\PSTk.Messages.psd1` and `tools\help\<culture>.ps1` based on the Japanese files, and run `tools\Update-Help.ps1`.
+To add a language, create `PSTkUI\<culture>\PSTkUI.Messages.psd1` and `tools\help\<culture>.ps1` based on the Japanese files, and run `tools\Update-Help.ps1`.
 
 ## Bundled software
 
-All files in `PSTk\runtime` are unmodified copies. Include the license files when you redistribute them. Each platform folder contains its own.
+All files in `PSTkUI\runtime` are unmodified copies. Include the license files when you redistribute them. Each platform folder contains its own.
 
 | Name | Windows | Linux, macOS | License |
 |---|---|---|---|
-| Tcl/Tk | 8.6.18 | 8.6.13 | [LICENSE.tcltk.txt](PSTk/runtime/win-x64/LICENSE.tcltk.txt) |
-| zlib | 1.4 | 1.3.2 | [LICENSE.zlib.txt](PSTk/runtime/win-x64/LICENSE.zlib.txt) |
-| libXft (Linux only) | - | 2.3.9 | [LICENSE.libxft.txt](PSTk/runtime/linux-x64/LICENSE.libxft.txt) |
+| Tcl/Tk | 8.6.18 | 8.6.13 | [LICENSE.tcltk.txt](PSTkUI/runtime/win-x64/LICENSE.tcltk.txt) |
+| zlib | 1.4 | 1.3.2 | [LICENSE.zlib.txt](PSTkUI/runtime/win-x64/LICENSE.zlib.txt) |
+| libXft (Linux only) | - | 2.3.9 | [LICENSE.libxft.txt](PSTkUI/runtime/linux-x64/LICENSE.libxft.txt) |
 
 The files for Windows come from Git for Windows 2.56.1 (MSYS2 ucrt64 builds), and those for Linux and macOS from conda-forge.
 
 ## License
 
-PSTk is available under the [MIT License](LICENSE). The bundled software listed above has its own licenses.
+PSTkUI is available under the [MIT License](LICENSE). The bundled software listed above has its own licenses.

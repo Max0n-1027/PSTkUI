@@ -6,7 +6,7 @@ using System.Collections.Specialized;
 using System.Globalization;
 using System.Management.Automation;
 
-namespace PSTk
+namespace PSTkUI
 {
     public class TkWidget : ITclNamed
     {
@@ -305,10 +305,10 @@ namespace PSTk
 
         public void WaitVariable(TkVariable variable)
         {
-            string trace = "set ::__pstk_wait 1 ;#";
-            App.Call("set", "::__pstk_wait", "0");
+            string trace = "set ::__pstkui_wait 1 ;#";
+            App.Call("set", "::__pstkui_wait", "0");
             App.Call("trace", "add", "variable", variable.Name, "write", trace);
-            try { App.RunLoop(delegate { return App.Call("set", "::__pstk_wait") == "1"; }); }
+            try { App.RunLoop(delegate { return App.Call("set", "::__pstkui_wait") == "1"; }); }
             finally { if (!App.IsDestroyed) { App.Call("trace", "remove", "variable", variable.Name, "write", trace); } }
         }
 

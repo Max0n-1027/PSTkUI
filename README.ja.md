@@ -1,4 +1,4 @@
-# PSTk
+# PSTkUI
 
 [English](README.md)
 
@@ -21,7 +21,7 @@ PowerShell から Tk を使って GUI を作るモジュールです。Python �
 ## 使い始める
 
 ```powershell
-Import-Module ./PSTk
+Import-Module ./PSTkUI
 
 $root = New-Tk -Title 'Hello' -Geometry '300x120'
 $name = New-TkStringVar '世界'
@@ -34,7 +34,7 @@ New-TtkButton $root -Text 'あいさつ' -Command {
 Start-TkMainLoop $root
 ```
 
-いつでも `Import-Module PSTk` で使えるようにするには、`PSTk` フォルダーを次の場所にコピーします。
+いつでも `Import-Module PSTkUI` で使えるようにするには、`PSTkUI` フォルダーを次の場所にコピーします。
 
 | 版 | コピー先 |
 |---|---|
@@ -52,7 +52,7 @@ Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
 
 ## tkinter との対応
 
-| tkinter | PSTk |
+| tkinter | PSTkUI |
 |---|---|
 | `root = tk.Tk()` | `$root = New-Tk` |
 | `tk.Button(root, text="OK", command=f)` | `New-TkButton $root -Text 'OK' -Command { ... }` |
@@ -72,7 +72,7 @@ Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
 - `Set-TkPack` などに `-PassThru` を付けると、配置したウィジェットを変数に受け取れます。
 - 専用のメソッドがない機能は、`$widget.Call('サブコマンド', 引数...)` や `$root.Eval('Tcl スクリプト')` で呼び出せます。
 
-関数の一覧は `Get-Command -Module PSTk`、使い方は `Get-Help New-Tk -Full` で確認できます。
+関数の一覧は `Get-Command -Module PSTkUI`、使い方は `Get-Help New-Tk -Full` で確認できます。
 
 ## コールバック
 
@@ -113,12 +113,12 @@ Tk 自体のエラーメッセージは常に英語です。メッセージボ�
 - **マウスホイール**: Linux では `<MouseWheel>` の代わりに、`<Button-4>` (上) と `<Button-5>` (下) を Bind してください。
 - **メニューバー**: macOS では画面の上端に表示されます。
 - **プロセス**: Linux と macOS では、Tk を `tclsh8.6` という別のプロセスで動かします。最後のウィンドウを閉じると終了します。macOS ではプロセスのメインスレッドでしかウィンドウを扱えないためです。
-- **macOS でのダウンロード**: ブラウザーでダウンロードした場合、同梱の Tcl/Tk が macOS にブロックされることがあります。入手元を信頼できるなら、`xattr -dr com.apple.quarantine <PSTk のパス>` を実行してください。
+- **macOS でのダウンロード**: ブラウザーでダウンロードした場合、同梱の Tcl/Tk が macOS にブロックされることがあります。入手元を信頼できるなら、`xattr -dr com.apple.quarantine <PSTkUI のパス>` を実行してください。
 
 Alpine Linux など、Tcl/Tk を同梱していない環境では、インストール済みの Tcl/Tk 8.6 を使えます。モジュールを読み込む前に環境変数を設定してください。
 
 ```powershell
-$env:PSTK_TCLSH = '/usr/bin/tclsh8.6'
+$env:PSTKUI_TCLSH = '/usr/bin/tclsh8.6'
 ```
 
 ## サンプル
@@ -149,15 +149,15 @@ $env:PSTK_TCLSH = '/usr/bin/tclsh8.6'
 
 すべてのテストを並行して実行します。Windows では 5.1 と 7.x の両方が対象です。追加のモジュールは不要です。テスト中は小さなウィンドウがいくつか表示され、自動で閉じます。
 
-別プロセスで動かす方式を Windows でテストするには、先に `PSTK_TCLSH` に Git for Windows の `C:\Program Files\Git\ucrt64\bin\tclsh86.exe` を設定します。
+別プロセスで動かす方式を Windows でテストするには、先に `PSTKUI_TCLSH` に Git for Windows の `C:\Program Files\Git\ucrt64\bin\tclsh86.exe` を設定します。
 
 | 場所 | 内容 |
 |---|---|
-| `PSTk\src` | Tcl/Tk を呼び出す C# のコード。読み込み時にコンパイルされます。5.1 に合わせて C# 5 の文法で書きます。`NativeEngine.cs` は Windows 用、`ProcessEngine.cs` と `host.tcl` は Linux と macOS 用です。 |
-| `PSTk\Functions` | 公開する関数と、その英語のヘルプ |
-| `PSTk\en-US`、`PSTk\ja-JP` | メッセージ (`PSTk.Messages.psd1`) と、生成されたヘルプ (`PSTk-help.xml`)。`ja.msg` は Linux で Tk が描くダイアログの日本語訳です。 |
-| `PSTk\Data` | ウィジェットのオプション一覧 (自動生成) |
-| `PSTk\runtime` | 同梱の Tcl/Tk |
+| `PSTkUI\src` | Tcl/Tk を呼び出す C# のコード。読み込み時にコンパイルされます。5.1 に合わせて C# 5 の文法で書きます。`NativeEngine.cs` は Windows 用、`ProcessEngine.cs` と `host.tcl` は Linux と macOS 用です。 |
+| `PSTkUI\Functions` | 公開する関数と、その英語のヘルプ |
+| `PSTkUI\en-US`、`PSTkUI\ja-JP` | メッセージ (`PSTkUI.Messages.psd1`) と、生成されたヘルプ (`PSTkUI-help.xml`)。`ja.msg` は Linux で Tk が描くダイアログの日本語訳です。 |
+| `PSTkUI\Data` | ウィジェットのオプション一覧 (自動生成) |
+| `PSTkUI\runtime` | 同梱の Tcl/Tk |
 | `docs` | 使い方ガイド (英語と日本語)。載せたコードはテストで実行し、両言語で一致するかも確認するので、変更するときは両方を直してください。 |
 | `tools\help\ja-JP.ps1` | ヘルプの日本語訳 |
 | `tools\Update-Help.ps1` | ヘルプを作り直します。ヘルプの文章やパラメーターを変えたら実行してください。 |
@@ -168,20 +168,20 @@ $env:PSTK_TCLSH = '/usr/bin/tclsh8.6'
 
 C# のコードを変更した後は、新しい PowerShell で読み込み直してください。
 
-言語を追加するには、日本語のファイルを参考に `PSTk\<カルチャ名>\PSTk.Messages.psd1` と `tools\help\<カルチャ名>.ps1` を作り、`tools\Update-Help.ps1` を実行します。
+言語を追加するには、日本語のファイルを参考に `PSTkUI\<カルチャ名>\PSTkUI.Messages.psd1` と `tools\help\<カルチャ名>.ps1` を作り、`tools\Update-Help.ps1` を実行します。
 
 ## 同梱しているソフトウェア
 
-`PSTk\runtime` のファイルは、配布元のものをそのまま使っています。再配布するときは、環境ごとのフォルダーにあるライセンス文も一緒に配布してください。
+`PSTkUI\runtime` のファイルは、配布元のものをそのまま使っています。再配布するときは、環境ごとのフォルダーにあるライセンス文も一緒に配布してください。
 
 | 名前 | Windows | Linux、macOS | ライセンス |
 |---|---|---|---|
-| Tcl/Tk | 8.6.18 | 8.6.13 | [LICENSE.tcltk.txt](PSTk/runtime/win-x64/LICENSE.tcltk.txt) |
-| zlib | 1.4 | 1.3.2 | [LICENSE.zlib.txt](PSTk/runtime/win-x64/LICENSE.zlib.txt) |
-| libXft (Linux のみ) | - | 2.3.9 | [LICENSE.libxft.txt](PSTk/runtime/linux-x64/LICENSE.libxft.txt) |
+| Tcl/Tk | 8.6.18 | 8.6.13 | [LICENSE.tcltk.txt](PSTkUI/runtime/win-x64/LICENSE.tcltk.txt) |
+| zlib | 1.4 | 1.3.2 | [LICENSE.zlib.txt](PSTkUI/runtime/win-x64/LICENSE.zlib.txt) |
+| libXft (Linux のみ) | - | 2.3.9 | [LICENSE.libxft.txt](PSTkUI/runtime/linux-x64/LICENSE.libxft.txt) |
 
 Windows 用は Git for Windows 2.56.1 (MSYS2 ucrt64 ビルド)、Linux と macOS 用は conda-forge から取り込みました。
 
 ## ライセンス
 
-PSTk は [MIT ライセンス](LICENSE)で公開しています。上記の同梱ソフトウェアには、それぞれのライセンスが適用されます。
+PSTkUI は [MIT ライセンス](LICENSE)で公開しています。上記の同梱ソフトウェアには、それぞれのライセンスが適用されます。

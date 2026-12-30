@@ -1,6 +1,6 @@
 ﻿<#
 .SYNOPSIS
-    Copies the bundled Tcl/Tk runtime to PSTk\runtime\win-x64 (for developers).
+    Copies the bundled Tcl/Tk runtime to PSTkUI\runtime\win-x64 (for developers).
 .DESCRIPTION
     Takes Tcl/Tk 8.6 (MSYS2 ucrt64 builds) from Git for Windows.
     Users of the module do not need this. Run it only to update Tcl/Tk.
@@ -12,7 +12,7 @@
 param(
     # Folder that contains bin\tcl86.dll and lib\tcl8.6
     [string]$Source = (Join-Path $env:ProgramFiles 'Git\ucrt64'),
-    [string]$Destination = (Join-Path (Split-Path $PSScriptRoot -Parent) 'PSTk\runtime\win-x64')
+    [string]$Destination = (Join-Path (Split-Path $PSScriptRoot -Parent) 'PSTkUI\runtime\win-x64')
 )
 $ErrorActionPreference = 'Stop'
 

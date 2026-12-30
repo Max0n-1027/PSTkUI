@@ -1,8 +1,8 @@
-# PSTk 使い方ガイド
+# PSTkUI 使い方ガイド
 
 [English](guide.md) | [README に戻る](../README.ja.md)
 
-PSTk で GUI を作る方法を、最初のウィンドウから順に説明します。Tk や tkinter の経験は必要ありません。
+PSTkUI で GUI を作る方法を、最初のウィンドウから順に説明します。Tk や tkinter の経験は必要ありません。
 
 **コード例の読み方**: `New-Tk` を含む例は、そのまま実行できます。含まない例は抜粋で、`$root` にウィンドウが入っている前提です。
 
@@ -14,13 +14,13 @@ PSTk で GUI を作る方法を、最初のウィンドウから順に説明し�
 
 ## 準備
 
-[README の手順](../README.ja.md#使い始める)で `PSTk` フォルダーをコピーすると、次の 1 行で使えるようになります。
+[README の手順](../README.ja.md#使い始める)で `PSTkUI` フォルダーをコピーすると、次の 1 行で使えるようになります。
 
 ```powershell
-Import-Module PSTk
+Import-Module PSTkUI
 ```
 
-コピーせずに使う場合は、`Import-Module C:\Tools\PSTk` のようにフォルダーの場所を指定します。以降の例では、この行を省略します。
+コピーせずに使う場合は、`Import-Module C:\Tools\PSTkUI` のようにフォルダーの場所を指定します。以降の例では、この行を省略します。
 
 > **Windows PowerShell 5.1 を使う場合**: 日本語を含むスクリプトは「UTF-8 (BOM 付き)」で保存してください。BOM がないと文字化けします。
 
@@ -700,12 +700,12 @@ $root.ReportCallbackException = {
 ## さらに調べる
 
 ```powershell
-Get-Command -Module PSTk                 # 関数の一覧
+Get-Command -Module PSTkUI                 # 関数の一覧
 Get-Help Show-TkOpenFileDialog -Full     # 関数の使い方
 $root | Get-Member -MemberType Method    # 部品のメソッドの一覧
 ```
 
-- 部品のオプションの意味は、[Tk のマニュアル](https://www.tcl-lang.org/man/tcl8.6/TkCmd/contents.htm) (英語) にあります。PSTk のパラメーター名は、Tk のオプション名と同じです。
+- 部品のオプションの意味は、[Tk のマニュアル](https://www.tcl-lang.org/man/tcl8.6/TkCmd/contents.htm) (英語) にあります。PSTkUI のパラメーター名は、Tk のオプション名と同じです。
 - tkinter の情報も参考になります。書き換え方は [README の対応表](../README.ja.md#tkinter-との対応)を見てください。
 - 専用のメソッドがない機能は、`$text.Call('yview', 'moveto', 0.5)` や `$root.Eval('Tcl のスクリプト')` で直接呼び出せます。
 - 完成した例は [examples](../examples) フォルダーにあります。

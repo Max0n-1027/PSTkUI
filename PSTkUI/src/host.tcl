@@ -1,24 +1,24 @@
-# Runs Tcl/Tk for PSTk in a separate process. Started by ProcessEngine.cs.
+# Runs Tcl/Tk for PSTkUI in a separate process. Started by ProcessEngine.cs.
 #
-# Only one side works at a time. PSTk sends a request and waits for its result. Until then,
-# this process may send "call" and "pulse" messages. PSTk answers each of them with "return",
+# Only one side works at a time. PSTkUI sends a request and waits for its result. Until then,
+# this process may send "call" and "pulse" messages. PSTkUI answers each of them with "return",
 # possibly after sending further requests.
 #
 # A message consists of the number of fields and the size of the rest in bytes, followed by the
 # fields. A field is its size in bytes and text in UTF-16. All numbers are 32-bit integers.
 
-namespace eval ::pstk {
+namespace eval ::pstkui {
     variable wake 0
     variable module [file dirname [file dirname [file normalize [info script]]]]
 }
 
-proc ::pstk::send {args} {
+proc ::pstkui::send {args} {
     set body {}
     foreach field $args {
         set bytes [encoding convertto unicode $field]
         append body [binary format n [string length $bytes]] $bytes
     }
-    # Without PSTk on the other side, there is nothing left to do.
+    # Without PSTkUI on the other side, there is nothing left to do.
     if {[catch {
         puts -nonewline stdout [binary format nn [llength $args] [string length $body]]
         puts -nonewline stdout $body
@@ -26,7 +26,7 @@ proc ::pstk::send {args} {
     }]} { exit }
 }
 
-proc ::pstk::receive {} {
+proc ::pstkui::receive {} {
     if {[binary scan [read stdin 8] nn count size] != 2} { exit }
     set body [read stdin $size]
     set fields {}
@@ -40,8 +40,8 @@ proc ::pstk::receive {} {
     return $fields
 }
 
-# Handles requests until PSTk answers the last message, and returns that answer.
-proc ::pstk::serve {} {
+# Handles requests until PSTkUI answers the last message, and returns that answer.
+proc ::pstkui::serve {} {
     while 1 {
         set arguments [lassign [receive] request app]
         set code 0
@@ -57,8 +57,8 @@ proc ::pstk::serve {} {
                 }
                 if {$code != 1} { set code 1; set result $message }
             }
-            step { vwait ::pstk::wake }
-            alias { interp alias $app [lindex $arguments 0] {} ::pstk::call $app [lindex $arguments 0] }
+            step { vwait ::pstkui::wake }
+            alias { interp alias $app [lindex $arguments 0] {} ::pstkui::call $app [lindex $arguments 0] }
             create {
                 set code [catch {create $app {*}$arguments} result]
                 if {$code} { catch {interp delete $app} }
@@ -69,11 +69,11 @@ proc ::pstk::serve {} {
     }
 }
 
-proc ::pstk::create {app applicationName locale} {
+proc ::pstkui::create {app applicationName locale} {
     variable module
     interp create $app
     interp hide $app puts
-    interp alias $app puts {} ::pstk::output $app
+    interp alias $app puts {} ::pstkui::output $app
     interp eval $app [list set argv0 $applicationName]
     interp eval $app {set argv {}; set argc 0; set tcl_interactive 0}
     # On Linux, Tk draws the standard dialogs itself. Use the display language of PowerShell for them.
@@ -88,24 +88,24 @@ proc ::pstk::create {app applicationName locale} {
 }
 
 # Target of all commands that run a script block.
-proc ::pstk::call {app name args} {
+proc ::pstkui::call {app name args} {
     send call $app $name {*}$args
     lassign [serve] code value
-    set ::pstk::wake 1
+    set ::pstkui::wake 1
     return -code $code $value
 }
 
 # Lets PowerShell handle Ctrl+C and its own events while Tk is handling events.
-proc ::pstk::pulse {} {
-    after 100 ::pstk::pulse
+proc ::pstkui::pulse {} {
+    after 100 ::pstkui::pulse
     send pulse
     lassign [serve] code app
     if {$app ne ""} { catch {interp eval $app {destroy .}} }
-    set ::pstk::wake 1
+    set ::pstkui::wake 1
 }
 
 # Replaces puts, because the standard output carries the messages.
-proc ::pstk::output {app args} {
+proc ::pstkui::output {app args} {
     set options [lrange $args 0 end-1]
     set end \n
     if {[lindex $options 0] eq "-nonewline"} {
@@ -122,5 +122,5 @@ proc ::pstk::output {app args} {
 encoding system utf-8
 fconfigure stdin -translation binary
 fconfigure stdout -translation binary
-after 100 ::pstk::pulse
-::pstk::serve
+after 100 ::pstkui::pulse
+::pstkui::serve

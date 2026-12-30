@@ -8,7 +8,7 @@ using System.Runtime.ExceptionServices;
 using System.Text;
 using System.Threading;
 
-namespace PSTk
+namespace PSTkUI
 {
     // Thrown when Tcl/Tk reports an error. Message is the text from Tk, unchanged.
     public sealed class TclException : Exception
@@ -43,7 +43,7 @@ namespace PSTk
 
     public sealed class TkApp
     {
-        private const string DeletedCommand = "__pstk_deleted";
+        private const string DeletedCommand = "__pstkui_deleted";
         internal const string EventFields = " %# %b %f %h %k %s %t %w %x %y %A %E %K %N %W %T %X %Y %D %d";
 
         // Tk is independent per thread, so the list of applications is kept per thread too.
@@ -319,7 +319,7 @@ namespace PSTk
         {
             if (String.IsNullOrEmpty(path)) { return null; }
             TkWidget widget;
-            // Also allow access to widgets that PSTk did not create, such as those inside Tk dialogs.
+            // Also allow access to widgets that PSTkUI did not create, such as those inside Tk dialogs.
             return widgets.TryGetValue(path, out widget) ? widget : new TkWidget(this, null, path, null);
         }
 
@@ -354,7 +354,7 @@ namespace PSTk
         internal TkCallback Register(ScriptBlock script, TkWidget owner, CallbackKind kind, string key)
         {
             TkCallback callback = new TkCallback();
-            callback.Name = "pstk_cb" + (++sequence).ToString(CultureInfo.InvariantCulture);
+            callback.Name = "pstkui_cb" + (++sequence).ToString(CultureInfo.InvariantCulture);
             callback.Script = script;
             callback.Owner = owner;
             callback.Kind = kind;
@@ -515,7 +515,7 @@ namespace PSTk
             RuntimeException runtime = ex as RuntimeException;
             ErrorRecord record = runtime != null && runtime.ErrorRecord != null
                 ? new ErrorRecord(runtime.ErrorRecord, ex)
-                : new ErrorRecord(ex, "PSTk.CallbackError", ErrorCategory.NotSpecified, null);
+                : new ErrorRecord(ex, "PSTkUI.CallbackError", ErrorCategory.NotSpecified, null);
             ScriptBlock reporter = ErrorReporter ?? defaultErrorReporter;
             if (reporter == null) { return; }
             try { InvokeScript(reporter, Root, new object[] { record }); }

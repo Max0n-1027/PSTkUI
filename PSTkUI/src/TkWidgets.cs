@@ -6,7 +6,7 @@ using System.Collections.Specialized;
 using System.Globalization;
 using System.Management.Automation;
 
-namespace PSTk
+namespace PSTkUI
 {
     // Button, Checkbutton and Radiobutton
     public sealed class TkButton : TkWidget

@@ -1,7 +1,7 @@
 ﻿# Variables linked to widgets
 
 function New-TkVariableCore([string]$Type, [System.Collections.IDictionary]$Bound) {
-    New-Object PSTk.TkVariable (Resolve-TkMaster $Bound['Master']), $Type, $Bound['Value']
+    New-Object PSTkUI.TkVariable (Resolve-TkMaster $Bound['Master']), $Type, $Bound['Value']
 }
 
 function New-TkStringVar {
@@ -19,15 +19,15 @@ function New-TkStringVar {
         $name = New-TkStringVar 'initial value'
         New-TtkEntry $root -TextVariable $name | Set-TkPack
         $name.Value = 'new value'
-    .EXTERNALHELP ..\PSTk-help.xml
+    .EXTERNALHELP ..\PSTkUI-help.xml
     #>
     [CmdletBinding(PositionalBinding = $false)]
-    [OutputType([PSTk.TkVariable])]
+    [OutputType([PSTkUI.TkVariable])]
     param(
         [Parameter(Position = 0)]
         [AllowNull()]
         [object]$Value,
-        [PSTk.TkWidget]$Master
+        [PSTkUI.TkWidget]$Master
     )
     try { New-TkVariableCore 'String' $PSBoundParameters }
     catch { $PSCmdlet.ThrowTerminatingError((ConvertTo-TkErrorRecord $_)) }
@@ -46,14 +46,14 @@ function New-TkIntVar {
     .EXAMPLE
         $count = New-TkIntVar 0
         $count.Value++
-    .EXTERNALHELP ..\PSTk-help.xml
+    .EXTERNALHELP ..\PSTkUI-help.xml
     #>
     [CmdletBinding(PositionalBinding = $false)]
-    [OutputType([PSTk.TkVariable])]
+    [OutputType([PSTkUI.TkVariable])]
     param(
         [Parameter(Position = 0)]
         [long]$Value,
-        [PSTk.TkWidget]$Master
+        [PSTkUI.TkWidget]$Master
     )
     try { New-TkVariableCore 'Int' $PSBoundParameters }
     catch { $PSCmdlet.ThrowTerminatingError((ConvertTo-TkErrorRecord $_)) }
@@ -72,14 +72,14 @@ function New-TkDoubleVar {
     .EXAMPLE
         $volume = New-TkDoubleVar 0.5
         New-TtkScale $root -From 0 -To 1 -Variable $volume | Set-TkPack
-    .EXTERNALHELP ..\PSTk-help.xml
+    .EXTERNALHELP ..\PSTkUI-help.xml
     #>
     [CmdletBinding(PositionalBinding = $false)]
-    [OutputType([PSTk.TkVariable])]
+    [OutputType([PSTkUI.TkVariable])]
     param(
         [Parameter(Position = 0)]
         [double]$Value,
-        [PSTk.TkWidget]$Master
+        [PSTkUI.TkWidget]$Master
     )
     try { New-TkVariableCore 'Double' $PSBoundParameters }
     catch { $PSCmdlet.ThrowTerminatingError((ConvertTo-TkErrorRecord $_)) }
@@ -98,14 +98,14 @@ function New-TkBooleanVar {
     .EXAMPLE
         $enabled = New-TkBooleanVar $true
         New-TtkCheckbutton $root -Text 'Enabled' -Variable $enabled | Set-TkPack
-    .EXTERNALHELP ..\PSTk-help.xml
+    .EXTERNALHELP ..\PSTkUI-help.xml
     #>
     [CmdletBinding(PositionalBinding = $false)]
-    [OutputType([PSTk.TkVariable])]
+    [OutputType([PSTkUI.TkVariable])]
     param(
         [Parameter(Position = 0)]
         [bool]$Value,
-        [PSTk.TkWidget]$Master
+        [PSTkUI.TkWidget]$Master
     )
     try { New-TkVariableCore 'Boolean' $PSBoundParameters }
     catch { $PSCmdlet.ThrowTerminatingError((ConvertTo-TkErrorRecord $_)) }

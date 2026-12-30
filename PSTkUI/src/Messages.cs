@@ -1,10 +1,10 @@
-﻿// Localized messages. The texts live in <culture>\PSTk.Messages.psd1 and are registered by PSTk.psm1.
+﻿// Localized messages. The texts live in <culture>\PSTkUI.Messages.psd1 and are registered by PSTkUI.psm1.
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
 
-namespace PSTk
+namespace PSTkUI
 {
     public static class Messages
     {

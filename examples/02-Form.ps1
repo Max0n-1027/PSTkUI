@@ -1,6 +1,6 @@
 ﻿# Input form: linked variables, input validation and grid layout
 # Submitting the form outputs an object, e.g. $user = .\02-Form.ps1
-Import-Module (Join-Path $PSScriptRoot '..\PSTk')
+Import-Module (Join-Path $PSScriptRoot '..\PSTkUI')
 
 $root = New-Tk -Title 'Register user'
 $root.Resizable($true, $false)

@@ -4,7 +4,7 @@ using System.Globalization;
 using System.Runtime.InteropServices;
 using System.Threading;
 
-namespace PSTk
+namespace PSTkUI
 {
     internal sealed class NativeEngine : TclEngine
     {

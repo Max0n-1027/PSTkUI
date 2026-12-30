@@ -1,6 +1,6 @@
 ﻿<#
 .SYNOPSIS
-    Regenerates PSTk\Data\WidgetOption.ps1 from the options of the bundled Tk (for developers).
+    Regenerates PSTkUI\Data\WidgetOption.ps1 from the options of the bundled Tk (for developers).
 .DESCRIPTION
     The parameters of functions such as New-TkButton are created from this data.
     Run this after updating Tcl/Tk.
@@ -8,13 +8,13 @@
 [CmdletBinding()]
 param()
 $ErrorActionPreference = 'Stop'
-$module = Join-Path (Split-Path $PSScriptRoot -Parent) 'PSTk'
+$module = Join-Path (Split-Path $PSScriptRoot -Parent) 'PSTkUI'
 
-if (-not ('PSTk.TkApp' -as [type])) {
+if (-not ('PSTkUI.TkApp' -as [type])) {
     Add-Type -Path (Get-ChildItem -Path (Join-Path $module 'src') -Filter *.cs).FullName
 }
-[PSTk.TkApp]::Configure($module, (Join-Path $module 'runtime\win-x64'), $null)
-$root = [PSTk.TkApp]::Create('PSTk', $false, $null, $null)
+[PSTkUI.TkApp]::Configure($module, (Join-Path $module 'runtime\win-x64'), $null)
+$root = [PSTkUI.TkApp]::Create('PSTkUI', $false, $null, $null)
 $root.Withdraw()
 
 $types = @(
@@ -27,7 +27,7 @@ $types = @(
 
 $aliases = @{}
 $lines = foreach ($type in $types) {
-    $widget = [PSTk.TkWidget]::Create($root, $type, $null, @{})
+    $widget = [PSTkUI.TkWidget]::Create($root, $type, $null, @{})
     $names = foreach ($entry in $root.App.CallList($widget, 'configure')) {
         $parts = $root.SplitList($entry)
         $option = $parts[0].TrimStart('-')

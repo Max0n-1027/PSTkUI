@@ -5,7 +5,7 @@ function New-Tk {
     .SYNOPSIS
         Creates the root window. Equivalent of Tk() in tkinter.
     .DESCRIPTION
-        A script that uses PSTk starts by creating a window with this function,
+        A script that uses PSTkUI starts by creating a window with this function,
         adds and arranges widgets, and then shows it with Start-TkMainLoop.
     .PARAMETER Title
         Text of the title bar.
@@ -20,19 +20,19 @@ function New-Tk {
         New-TtkLabel $root -Text 'Hello, world' | Set-TkPack -PadY 20
         New-TtkButton $root -Text 'Close' -Command { $root.Destroy() } | Set-TkPack
         Start-TkMainLoop $root
-    .EXTERNALHELP ..\PSTk-help.xml
+    .EXTERNALHELP ..\PSTkUI-help.xml
     #>
     [CmdletBinding(PositionalBinding = $false)]
-    [OutputType([PSTk.TkRoot])]
+    [OutputType([PSTkUI.TkRoot])]
     param(
         [Parameter(Position = 0)]
-        [string]$Title = 'PSTk',
+        [string]$Title = 'PSTkUI',
         [string]$Geometry,
         [string]$Theme,
         [switch]$NoDpiAwareness
     )
     try {
-        $root = [PSTk.TkApp]::Create('PSTk', -not $NoDpiAwareness, $script:Pulse, $script:ErrorReporter)
+        $root = [PSTkUI.TkApp]::Create('PSTkUI', -not $NoDpiAwareness, $script:Pulse, $script:ErrorReporter)
         try {
             $root.Title($Title)
             if ($Geometry) { $root.Geometry($Geometry) }
@@ -57,21 +57,21 @@ function Start-TkMainLoop {
         The window created by New-Tk. If omitted, the first window created is used.
     .EXAMPLE
         Start-TkMainLoop $root
-    .EXTERNALHELP ..\PSTk-help.xml
+    .EXTERNALHELP ..\PSTkUI-help.xml
     #>
     [CmdletBinding()]
     param(
         [Parameter(Position = 0, ValueFromPipeline = $true)]
-        [PSTk.TkWidget]$Root
+        [PSTkUI.TkWidget]$Root
     )
     process { (Resolve-TkMaster $Root).MainLoop() }
 }
 
 # Falls back to the first root window when Master is omitted.
-function Resolve-TkMaster([PSTk.TkWidget]$Master) {
+function Resolve-TkMaster([PSTkUI.TkWidget]$Master) {
     if ($Master) { return $Master }
-    $app = [PSTk.TkApp]::Default
-    if (-not $app) { throw (New-Object InvalidOperationException ([PSTk.Messages]::Get('NoRootWindow'))) }
+    $app = [PSTkUI.TkApp]::Default
+    if (-not $app) { throw (New-Object InvalidOperationException ([PSTkUI.Messages]::Get('NoRootWindow'))) }
     $app.Root
 }
 
@@ -81,7 +81,7 @@ function ConvertTo-TkErrorRecord([System.Management.Automation.ErrorRecord]$Erro
     while ($exception -is [System.Management.Automation.MethodInvocationException] -and $exception.InnerException) {
         $exception = $exception.InnerException
     }
-    New-Object System.Management.Automation.ErrorRecord $exception, 'PSTk.Error', 'InvalidOperation', $null
+    New-Object System.Management.Automation.ErrorRecord $exception, 'PSTkUI.Error', 'InvalidOperation', $null
 }
 
 # Picks the bound parameters listed in Names as Tk options.
@@ -97,5 +97,5 @@ function Select-TkOption([System.Collections.IDictionary]$Bound, [string[]]$Name
 }
 
 function Write-CallbackError([System.Management.Automation.ErrorRecord]$ErrorRecord) {
-    $Host.UI.WriteErrorLine([PSTk.Messages]::Get('CallbackFailed') + "`n" + ($ErrorRecord | Out-String).Trim())
+    $Host.UI.WriteErrorLine([PSTkUI.Messages]::Get('CallbackFailed') + "`n" + ($ErrorRecord | Out-String).Trim())
 }

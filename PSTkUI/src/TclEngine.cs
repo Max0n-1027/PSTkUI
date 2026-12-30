@@ -1,9 +1,9 @@
-﻿// What PSTk needs from a Tcl interpreter with Tk. There are two implementations:
+﻿// What PSTkUI needs from a Tcl interpreter with Tk. There are two implementations:
 // NativeEngine runs Tcl/Tk inside the PowerShell process (Windows), and
 // ProcessEngine runs it in a separate process (Linux and macOS).
 using System;
 
-namespace PSTk
+namespace PSTkUI
 {
     // Runs the script block behind a Tcl command. Returns a Tcl result code and must not throw.
     internal delegate int CommandHandler(string[] words, out object result);

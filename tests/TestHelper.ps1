@@ -1,6 +1,6 @@
 ﻿# Small test helpers. No additional modules such as Pester are needed.
 $ErrorActionPreference = 'Stop'
-Import-Module (Join-Path $PSScriptRoot '..\PSTk\PSTk.psd1') -Force
+Import-Module (Join-Path $PSScriptRoot '..\PSTkUI\PSTkUI.psd1') -Force
 # Expected messages are in English, whatever the display language of Windows is.
 [Threading.Thread]::CurrentThread.CurrentUICulture = 'en-US'
 $onWindows = [Environment]::OSVersion.Platform -eq [PlatformID]::Win32NT
@@ -19,7 +19,7 @@ function Test-Case([string]$Name, [scriptblock]$Body) {
         "      $($_.Exception.Message)"
         "      $($_.InvocationInfo.PositionMessage -replace '\r?\n', "`n      ")"
     }
-    finally { [PSTk.TkApp]::DestroyAll() }
+    finally { [PSTkUI.TkApp]::DestroyAll() }
 }
 
 function Assert-Equal($Actual, $Expected) {
@@ -51,8 +51,8 @@ function Watch-CallbackError($Root) {
 # Runs a script in a new process and returns its exit code and output.
 function Invoke-NewProcess([string]$Script) {
     $engine = (Get-Process -Id $PID).Path
-    $manifest = Join-Path $PSScriptRoot '..\PSTk\PSTk.psd1'
-    $path = Join-Path ([IO.Path]::GetTempPath()) "pstk-$PID-$([guid]::NewGuid().ToString('N')).ps1"
+    $manifest = Join-Path $PSScriptRoot '..\PSTkUI\PSTkUI.psd1'
+    $path = Join-Path ([IO.Path]::GetTempPath()) "pstkui-$PID-$([guid]::NewGuid().ToString('N')).ps1"
     [IO.File]::WriteAllText($path, "Import-Module '$manifest'`r`n$Script", (New-Object Text.UTF8Encoding($true)))
     try {
         $output = & $engine -NoProfile -ExecutionPolicy Bypass -File $path
@@ -65,19 +65,19 @@ function Invoke-NewProcess([string]$Script) {
 function Start-TkDialogResponse([string]$Title, [string]$ButtonText) {
     $timer = New-Object System.Timers.Timer 150
     $null = Register-ObjectEvent $timer Elapsed -MessageData @($Title, $ButtonText) -Action {
-        $app = [PSTk.TkApp]::Default
+        $app = [PSTkUI.TkApp]::Default
         if (-not $app) { return }
         $null = $app.Eval(@'
-proc pstk_press {parent title text} {
+proc pstkui_press {parent title text} {
     foreach w [winfo children $parent] {
         if {[winfo class $w] in {Button TButton} && [winfo viewable $w] && [$w cget -text] eq $text
             && [wm title [winfo toplevel $w]] eq $title} { after idle [list $w invoke]; return 1 }
-        if {[pstk_press $w $title $text]} { return 1 }
+        if {[pstkui_press $w $title $text]} { return 1 }
     }
     return 0
 }
 '@)
-        if ($app.Call('pstk_press', '.', $Event.MessageData[0], $Event.MessageData[1]) -eq '1') {
+        if ($app.Call('pstkui_press', '.', $Event.MessageData[0], $Event.MessageData[1]) -eq '1') {
             $Sender.Stop()
             Unregister-Event -SourceIdentifier $Event.SourceIdentifier
         }

@@ -23,7 +23,7 @@ function Set-TtkStyle {
     .EXAMPLE
         Set-TtkTheme clam
         Set-TtkStyle 'TButton' -Map @{ background = @('pressed', 'navy', 'active', 'skyblue') }
-    .EXTERNALHELP ..\PSTk-help.xml
+    .EXTERNALHELP ..\PSTkUI-help.xml
     #>
     [CmdletBinding(PositionalBinding = $false)]
     param(
@@ -31,7 +31,7 @@ function Set-TtkStyle {
         [string]$Name,
         [System.Collections.IDictionary]$Option,
         [System.Collections.IDictionary]$Map,
-        [PSTk.TkWidget]$Master
+        [PSTkUI.TkWidget]$Master
     )
     try {
         $app = (Resolve-TkMaster $Master).App
@@ -60,13 +60,13 @@ function Get-TtkTheme {
         A widget of the target window. If omitted, the first window created is used.
     .EXAMPLE
         Get-TtkTheme -ListAvailable
-    .EXTERNALHELP ..\PSTk-help.xml
+    .EXTERNALHELP ..\PSTkUI-help.xml
     #>
     [CmdletBinding(PositionalBinding = $false)]
     [OutputType([string])]
     param(
         [switch]$ListAvailable,
-        [PSTk.TkWidget]$Master
+        [PSTkUI.TkWidget]$Master
     )
     try {
         $app = (Resolve-TkMaster $Master).App
@@ -88,13 +88,13 @@ function Set-TtkTheme {
         A widget of the target window. If omitted, the first window created is used.
     .EXAMPLE
         Set-TtkTheme clam
-    .EXTERNALHELP ..\PSTk-help.xml
+    .EXTERNALHELP ..\PSTkUI-help.xml
     #>
     [CmdletBinding(PositionalBinding = $false)]
     param(
         [Parameter(Mandatory = $true, Position = 0)]
         [string]$Name,
-        [PSTk.TkWidget]$Master
+        [PSTkUI.TkWidget]$Master
     )
     try { [void](Resolve-TkMaster $Master).App.Call('ttk::style', 'theme', 'use', $Name) }
     catch { $PSCmdlet.ThrowTerminatingError((ConvertTo-TkErrorRecord $_)) }

@@ -1,7 +1,7 @@
 ﻿# Tcl/Tk in a separate process, as used on Linux and macOS.
-# On Windows, set PSTK_TCLSH to a tclsh with Tk 8.6 (such as the one in Git for Windows) to run these tests.
+# On Windows, set PSTKUI_TCLSH to a tclsh with Tk 8.6 (such as the one in Git for Windows) to run these tests.
 . (Join-Path $PSScriptRoot 'TestHelper.ps1')
-if ($onWindows -and -not $env:PSTK_TCLSH) { Complete-Test }
+if ($onWindows -and -not $env:PSTKUI_TCLSH) { Complete-Test }
 
 function Get-HostProcess {
     Get-Process | Where-Object { $_.ProcessName -like 'tclsh*' -and $_.Id -eq $script:HostId }
@@ -66,7 +66,7 @@ Test-Case 'Stopping the pipeline closes dialogs that Tk is waiting for' {
             $root = New-Tk
             $root.Eval('proc wait_forever {} { toplevel .t; bind .t <Destroy> {set ::done 1}; vwait ::done }')
             $root.Eval('wait_forever')
-        }).AddArgument((Join-Path $PSScriptRoot '../PSTk/PSTk.psd1'))
+        }).AddArgument((Join-Path $PSScriptRoot '../PSTkUI/PSTkUI.psd1'))
     $handle = $shell.BeginInvoke()
     Start-Sleep -Milliseconds 2500
     Assert-True (-not $handle.IsCompleted) 'ended too early'
@@ -75,13 +75,13 @@ Test-Case 'Stopping the pipeline closes dialogs that Tk is waiting for' {
 }
 
 Test-Case 'A missing or unusable tclsh is reported' {
-    $saved = $env:PSTK_TCLSH
+    $saved = $env:PSTKUI_TCLSH
     try {
-        $env:PSTK_TCLSH = Join-Path $PSScriptRoot 'no-such-tclsh'
+        $env:PSTKUI_TCLSH = Join-Path $PSScriptRoot 'no-such-tclsh'
         $result = Invoke-NewProcess 'try { New-Tk } catch { "$_" }'
         Assert-True ($result.Output -match 'no-such-tclsh') $result.Output
     }
-    finally { $env:PSTK_TCLSH = $saved }
+    finally { $env:PSTKUI_TCLSH = $saved }
 }
 
 Complete-Test

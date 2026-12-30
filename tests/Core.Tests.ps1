@@ -211,15 +211,15 @@ Test-Case 'WaitVariable and WaitWindow' {
 
 Test-Case 'Register-ObjectEvent actions run during the event loop' {
     $root = New-Tk
-    $global:PstkSeen = $false
+    $global:PstkUISeen = $false
     $timer = New-Object Timers.Timer 30
     $timer.AutoReset = $false
-    $job = Register-ObjectEvent $timer Elapsed -Action { $global:PstkSeen = $true }
+    $job = Register-ObjectEvent $timer Elapsed -Action { $global:PstkUISeen = $true }
     $timer.Start()
     $null = $root.After(500, { $root.Quit() })
     $root.MainLoop()
     $job | Stop-Job -PassThru | Remove-Job
-    Assert-True $global:PstkSeen
+    Assert-True $global:PstkUISeen
 }
 
 Test-Case 'Several root windows work independently' {
@@ -245,7 +245,7 @@ Test-Case 'Stopping the pipeline (as Ctrl+C does) ends the event loop' {
     $runspace.ThreadOptions = 'ReuseThread'
     $runspace.Open()
     $shell.Runspace = $runspace
-    $null = $shell.AddScript({ param($m) Import-Module $m; $r = New-Tk; $r.Withdraw(); $r.MainLoop() }).AddArgument((Get-Module PSTk).Path.Replace('.psm1', '.psd1'))
+    $null = $shell.AddScript({ param($m) Import-Module $m; $r = New-Tk; $r.Withdraw(); $r.MainLoop() }).AddArgument((Get-Module PSTkUI).Path.Replace('.psm1', '.psd1'))
     $handle = $shell.BeginInvoke()
     Start-Sleep -Milliseconds 1500
     Assert-True (-not $handle.IsCompleted) 'ended too early'
@@ -256,8 +256,8 @@ Test-Case 'Stopping the pipeline (as Ctrl+C does) ends the event loop' {
 
 Test-Case 'Remove-Module closes the windows' {
     $root = New-Tk
-    Remove-Module PSTk
-    Import-Module (Join-Path $PSScriptRoot '..\PSTk\PSTk.psd1')
+    Remove-Module PSTkUI
+    Import-Module (Join-Path $PSScriptRoot '..\PSTkUI\PSTkUI.psd1')
     Assert-True $root.App.IsDestroyed
 }
 

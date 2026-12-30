@@ -1,6 +1,6 @@
 ﻿<#
 .SYNOPSIS
-    Downloads Tcl/Tk for Linux and macOS to PSTk\runtime (for developers).
+    Downloads Tcl/Tk for Linux and macOS to PSTkUI\runtime (for developers).
 .DESCRIPTION
     Takes the packages of conda-forge, which run on glibc 2.17 or later and on macOS 11 or later.
     The runtime for Windows comes from tools\Copy-TkRuntime.ps1.
@@ -12,8 +12,8 @@
 [CmdletBinding()]
 param(
     # Packages that already exist in this folder are not downloaded again.
-    [string]$DownloadDirectory = (Join-Path ([IO.Path]::GetTempPath()) 'pstk-runtime'),
-    [string]$Destination = (Join-Path (Split-Path $PSScriptRoot -Parent) 'PSTk/runtime')
+    [string]$DownloadDirectory = (Join-Path ([IO.Path]::GetTempPath()) 'pstkui-runtime'),
+    [string]$Destination = (Join-Path (Split-Path $PSScriptRoot -Parent) 'PSTkUI/runtime')
 )
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'

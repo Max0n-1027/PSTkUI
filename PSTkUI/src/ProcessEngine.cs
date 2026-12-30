@@ -9,7 +9,7 @@ using System.Globalization;
 using System.IO;
 using System.Text;
 
-namespace PSTk
+namespace PSTkUI
 {
     internal sealed class ProcessEngine : TclEngine
     {

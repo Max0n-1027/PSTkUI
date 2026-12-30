@@ -3,23 +3,23 @@
 
 # Replaces Start-TkMainLoop in the examples to operate the window briefly and close it.
 function Invoke-TestLoop($Root) {
-    $global:PstkErrors = Watch-CallbackError $Root
-    $null = $Root.After(500, { try { . $global:PstkOperation } catch { $null = $global:PstkErrors.Add($_) } })
+    $global:PstkUIErrors = Watch-CallbackError $Root
+    $null = $Root.After(500, { try { . $global:PstkUIOperation } catch { $null = $global:PstkUIErrors.Add($_) } })
     $null = $Root.After(1500, { $Root.Destroy() })
-    PSTk\Start-TkMainLoop $Root
+    PSTkUI\Start-TkMainLoop $Root
 }
 Set-Alias Start-TkMainLoop Invoke-TestLoop -Scope Global
 
 function Invoke-Example([string]$Name, [scriptblock]$Operation) {
-    $global:PstkOperation = $Operation
+    $global:PstkUIOperation = $Operation
     $output = & (Join-Path $PSScriptRoot "..\examples\$Name.ps1")
-    if ($global:PstkErrors.Count) { throw "$($global:PstkErrors[0].Exception.Message) $($global:PstkErrors[0].InvocationInfo.PositionMessage)" }
+    if ($global:PstkUIErrors.Count) { throw "$($global:PstkUIErrors[0].Exception.Message) $($global:PstkUIErrors[0].InvocationInfo.PositionMessage)" }
     $output
 }
 
 Test-Case '01-Hello' {
     Invoke-Example '01-Hello' {
-        $button = $root.WinfoChildren() | Where-Object { $_ -is [PSTk.TkButton] }
+        $button = $root.WinfoChildren() | Where-Object { $_ -is [PSTkUI.TkButton] }
         $null = $button.Invoke()
         $null = $button.Invoke()
         Assert-Equal $count.Value 2
@@ -40,7 +40,7 @@ Test-Case '03-TextEditor' {
     Invoke-Example '03-TextEditor' {
         $text.Insert('end', "あ`nい")
         $root.Update()
-        Assert-Equal $root.Title() '*Untitled - PSTk Editor'
+        Assert-Equal $root.Title() '*Untitled - PSTkUI Editor'
         $null = $editMenu.Invoke(0)
         Assert-Equal $text.Get() ''
         $text.EditModified($false)

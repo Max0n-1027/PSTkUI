@@ -1,9 +1,9 @@
 ﻿@{
-    RootModule           = 'PSTk.psm1'
+    RootModule           = 'PSTkUI.psm1'
     ModuleVersion        = '0.1.0'
     GUID                 = 'df445d93-14cb-4d33-8436-3e18093a1305'
-    Author               = 'PSTk contributors'
-    Copyright            = '(c) 2026 PSTk contributors. MIT License.'
+    Author               = 'PSTkUI contributors'
+    Copyright            = '(c) 2026 PSTkUI contributors. MIT License.'
     Description          = 'Build GUIs from PowerShell in the style of Python tkinter. Tcl/Tk is included, so nothing else needs to be installed.'
     PowerShellVersion    = '5.1'
     CompatiblePSEditions = @('Desktop', 'Core')
@@ -28,7 +28,9 @@
     )
     PrivateData          = @{
         PSData = @{
-            Tags = @('GUI', 'Tk', 'Tcl', 'tkinter', 'Windows', 'Linux', 'MacOS', 'PSEdition_Desktop', 'PSEdition_Core')
+            Tags       = @('GUI', 'Tk', 'Tcl', 'tkinter', 'Windows', 'Linux', 'MacOS', 'PSEdition_Desktop', 'PSEdition_Core')
+            LicenseUri = 'https://github.com/Max0n-1027/PSTkUI/blob/master/LICENSE'
+            ProjectUri = 'https://github.com/Max0n-1027/PSTkUI'
         }
     }
 }

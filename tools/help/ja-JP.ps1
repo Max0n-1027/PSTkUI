@@ -1,4 +1,4 @@
-﻿# Japanese translation of the help. The English text is the comment-based help in PSTk\Functions.
+﻿# Japanese translation of the help. The English text is the comment-based help in PSTkUI\Functions.
 # Run tools\Update-Help.ps1 after editing. It reports missing and unknown entries.
 @{
     # Used when a function has no translation of its own for a parameter.
@@ -74,7 +74,7 @@
         'New-Tk'                 = @{
             Synopsis    = 'ルートウィンドウを作成します。tkinter の Tk() に相当します。'
             Description = @'
-PSTk を使うスクリプトは、最初にこの関数でウィンドウを作り、
+PSTkUI を使うスクリプトは、最初にこの関数でウィンドウを作り、
 ウィジェットを配置してから Start-TkMainLoop で表示を始めます。
 '@
             Parameter   = @{

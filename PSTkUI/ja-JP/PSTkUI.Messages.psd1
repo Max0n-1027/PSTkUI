@@ -1,7 +1,7 @@
-﻿# Japanese messages. Keep the keys in sync with en-US\PSTk.Messages.psd1.
+﻿# Japanese messages. Keep the keys in sync with en-US\PSTkUI.Messages.psd1.
 @{
-    UnsupportedArchitecture = 'PSTk には {0} 版の Tcl/Tk が同梱されていません。64 ビット (x64) の PowerShell で実行してください。'
-    UnsupportedPlatform     = 'PSTk には {0} 用の Tcl/Tk が同梱されていません。インストール済みの Tcl/Tk 8.6 を使うには、環境変数 PSTK_TCLSH に tclsh のパスを設定してからモジュールを読み込んでください。'
+    UnsupportedArchitecture = 'PSTkUI には {0} 版の Tcl/Tk が同梱されていません。64 ビット (x64) の PowerShell で実行してください。'
+    UnsupportedPlatform     = 'PSTkUI には {0} 用の Tcl/Tk が同梱されていません。インストール済みの Tcl/Tk 8.6 を使うには、環境変数 PSTKUI_TCLSH に tclsh のパスを設定してからモジュールを読み込んでください。'
     LibraryLoadFailed       = 'Tcl/Tk ライブラリを読み込めません: {0} ({1})'
     DisplayRequired         = 'Tk を起動できません: {0} (Linux では X11 または XWayland を使えるデスクトップ環境が必要です。)'
     HostExited              = 'Tcl/Tk のプロセスが予期せず終了しました。{0}'
@@ -13,7 +13,7 @@
     NotANumber              = '数値として読み取れません: "{0}"'
     FontNotFound            = '名前付きフォントが見つかりません: {0}'
     TextIndexNotQuoted      = 'Text の位置は ''1.10'' のように引用符で囲んだ文字列で指定してください。'
-    CallbackFailed          = 'PSTk のコールバックでエラーが発生しました。'
+    CallbackFailed          = 'PSTkUI のコールバックでエラーが発生しました。'
     InputDialogTitle        = '入力'
     ButtonOK                = 'OK'
     ButtonCancel            = 'キャンセル'

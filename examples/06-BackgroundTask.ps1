@@ -1,5 +1,5 @@
 ﻿# Long-running work: run it on another thread and show the progress without freezing the window
-Import-Module (Join-Path $PSScriptRoot '..\PSTk')
+Import-Module (Join-Path $PSScriptRoot '..\PSTkUI')
 
 $root = New-Tk -Title 'Background task'
 $frame = New-TtkFrame $root -Padding 20 | Set-TkPack -Fill both -Expand -PassThru
