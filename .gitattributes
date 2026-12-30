@@ -1,0 +1,9 @@
+# Use LF everywhere, whatever core.autocrlf is set to. Linux and macOS cannot run scripts with CRLF.
+* text=auto eol=lf
+
+# The bundled Tcl/Tk has to stay byte for byte as distributed.
+PSTk/runtime/** -text linguist-vendored
+
+# Created by tools/Update-Help.ps1 and tools/Update-WidgetOption.ps1
+PSTk/*/PSTk-help.xml linguist-generated
+PSTk/Data/WidgetOption.ps1 linguist-generated

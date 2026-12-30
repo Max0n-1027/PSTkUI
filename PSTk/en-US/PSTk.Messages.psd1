@@ -1,0 +1,20 @@
+﻿# English messages. This is the fallback for every language without a translation.
+@{
+    UnsupportedArchitecture = 'PSTk does not include Tcl/Tk for {0}. Use a 64-bit (x64) PowerShell.'
+    UnsupportedPlatform     = 'PSTk does not include Tcl/Tk for {0}. To use an installed Tcl/Tk 8.6, set the environment variable PSTK_TCLSH to the path of tclsh before importing the module.'
+    LibraryLoadFailed       = 'Could not load the Tcl/Tk library: {0} ({1})'
+    DisplayRequired         = 'Tk could not be started: {0} (Linux requires a graphical desktop with X11 or XWayland.)'
+    HostExited              = 'The Tcl/Tk process ended unexpectedly. {0}'
+    StaRequired             = 'Tk must run on an STA thread. Start PowerShell without -MTA.'
+    NoRootWindow            = 'Create a window with New-Tk first.'
+    WindowClosed            = 'This window has already been closed.'
+    WrongThread             = 'Tk objects can only be used from the thread that ran New-Tk. Use After() to pick up results from other threads.'
+    InvalidWidgetName       = 'A widget name cannot contain ".": {0}'
+    NotANumber              = 'Not a number: "{0}"'
+    FontNotFound            = 'Named font not found: {0}'
+    TextIndexNotQuoted      = 'Text indices must be quoted strings such as ''1.10''.'
+    CallbackFailed          = 'An error occurred in a PSTk callback.'
+    InputDialogTitle        = 'Input'
+    ButtonOK                = 'OK'
+    ButtonCancel            = 'Cancel'
+}
