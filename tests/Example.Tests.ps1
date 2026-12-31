@@ -4,8 +4,11 @@
 # Replaces Start-TkMainLoop in the examples to operate the window briefly and close it.
 function Invoke-TestLoop($Root) {
     $global:PstkUIErrors = Watch-CallbackError $Root
-    $null = $Root.After(500, { try { . $global:PstkUIOperation } catch { $null = $global:PstkUIErrors.Add($_) } })
-    $null = $Root.After(1500, { $Root.Destroy() })
+    $null = $Root.After(500, {
+            try { . $global:PstkUIOperation } catch { $null = $global:PstkUIErrors.Add($_) }
+            # Counting from the start could close the window during the operation on a busy computer.
+            if ($Root.WinfoExists()) { $null = $Root.After(1000, { $Root.Destroy() }) }
+        })
     PSTkUI\Start-TkMainLoop $Root
 }
 Set-Alias Start-TkMainLoop Invoke-TestLoop -Scope Global
@@ -49,6 +52,8 @@ Test-Case '03-TextEditor' {
 
 Test-Case '04-Paint' {
     Invoke-Example '04-Paint' {
+        # Tk ignores mouse events for windows that are not visible yet.
+        Assert-True (Wait-Condition $canvas { $canvas.WinfoViewable() }) 'the window did not appear'
         $canvas.EventGenerate('<Button-1>', @{ x = 50; y = 50 })
         $canvas.EventGenerate('<B1-Motion>', @{ x = 120; y = 90 })
         Assert-Equal @($canvas.FindAll()).Count 2

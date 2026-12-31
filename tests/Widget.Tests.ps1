@@ -267,6 +267,63 @@ Test-Case 'ttk states' {
     Assert-Equal $button.InState('disabled') $false
 }
 
+Test-Case 'Center uses the size of the window' {
+    # Distance between the center of a window and a point. Title bars and borders are not taken into account, so allow a little.
+    function Assert-Center($Window, [double]$X, [double]$Y) {
+        $isCentered = {
+            [Math]::Abs($Window.WinfoRootX() + $Window.WinfoWidth() / 2 - $X) -le 60 -and [Math]::Abs($Window.WinfoRootY() + $Window.WinfoHeight() / 2 - $Y) -le 60
+        }
+        # On Linux, the window manager has the last word. The one of WSL sometimes ignores the position of a new window.
+        for ($i = 0; $i -lt 3 -and -not $onWindows -and -not (Wait-Condition $Window $isCentered 1); $i++) { $Window.Center() }
+        Assert-True (Wait-Condition $Window $isCentered) "$($Window.Geometry()) with its content at $($Window.WinfoRootX()), $($Window.WinfoRootY()) is not centered on $X, $Y"
+    }
+    $root = New-Tk
+    New-TtkLabel $root -Text 'x' | Set-TkPack
+    $middle = ($root.WinfoScreenWidth() / 2), ($root.WinfoScreenHeight() / 2)
+    $root.Center()
+    Assert-Center $root @middle
+    # Before and after the window has appeared, and after moving it
+    foreach ($geometry in '500x300', '400x350', '300x200+10+20') {
+        $root.Geometry($geometry)
+        $root.Center()
+        Assert-Center $root @middle
+        Assert-True (Wait-Condition $root { $root.Geometry() -like "$($geometry.Split('+')[0])+*" }) $root.Geometry()
+    }
+    $root.Destroy()
+
+    $root = New-Tk -Geometry '520x360'
+    $root.MaxSize(600, 400)
+    $root.Center()
+    Assert-Center $root @middle
+    Assert-Equal $root.App.Call('wm', 'maxsize', $root) '600 400'
+
+    # A dialog is centered on its parent, but stays on the desktop.
+    $dialog = New-TkToplevel $root
+    $dialog.Geometry('300x200')
+    $dialog.Center()
+    Assert-Center $dialog ($root.WinfoRootX() + $root.WinfoWidth() / 2) ($root.WinfoRootY() + $root.WinfoHeight() / 2)
+    $root.Geometry('+0+0')
+    $root.Update()
+    $dialog.Geometry('580x700')
+    $dialog.Center()
+    Assert-True (Wait-Condition $dialog { $dialog.WinfoRootY() -ge 0 }) $dialog.Geometry()
+    # If the parent is outside the desktop, use the screen. Linux may not allow such a position.
+    if ($onWindows) {
+        $root.Geometry('+-5000+-5000')
+        $root.Update()
+        $dialog.Center()
+        Assert-Center $dialog @middle
+    }
+
+    # Without a size, the window follows its content again.
+    $dialog.Withdraw()
+    $dialog.Geometry('')
+    New-TkFrame $dialog -Width 240 -Height 160 | Set-TkPack
+    $dialog.Center()
+    $null = Wait-Condition $dialog { $dialog.WinfoWidth() -eq 240 }
+    Assert-Equal @($dialog.WinfoWidth(), $dialog.WinfoHeight()) @(240, 160)
+}
+
 Test-Case 'Window operations' {
     $root = New-Tk '題名' -Geometry '320x240+40+50'
     $root.Update()

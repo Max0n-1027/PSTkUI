@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Globalization;
 using System.Management.Automation;
+using System.Text.RegularExpressions;
 
 namespace PSTkUI
 {
@@ -332,7 +333,7 @@ namespace PSTkUI
         // ---- winfo -----------------------------------------------------------------
 
         public string Winfo(string name) { return App.Call("winfo", name, Path); }
-        private int WinfoInt(string name) { return TclValue.ToInt(Winfo(name)); }
+        internal int WinfoInt(string name) { return TclValue.ToInt(Winfo(name)); }
 
         public bool WinfoExists()
         {
@@ -365,6 +366,9 @@ namespace PSTkUI
     // Window manager operations shared by the root window and Toplevel.
     public abstract class TkWindow : TkWidget
     {
+        // The size given to Geometry(). Tk only reports it after the window has appeared.
+        private Match requestedSize = Match.Empty;
+
         internal TkWindow(TkApp app, TkWidget master, string path, string type) : base(app, master, path, type) { }
 
         private string Wm(string command, params object[] arguments)
@@ -378,7 +382,13 @@ namespace PSTkUI
         public void Title(string title) { Wm("title", title); }
         public string Geometry() { return Wm("geometry"); }
         // e.g. '400x300' or '400x300+100+50'
-        public void Geometry(string geometry) { Wm("geometry", geometry); }
+        public void Geometry(string geometry)
+        {
+            Wm("geometry", geometry);
+            Match size = Regex.Match(geometry ?? "", "^=?([0-9]+)x([0-9]+)");
+            // An empty string returns to the size that the widgets need, and a position alone keeps the size.
+            if (size.Success || String.IsNullOrEmpty(geometry)) { requestedSize = size; }
+        }
         public void Resizable(bool width, bool height) { Wm("resizable", width, height); }
         public void MinSize(int width, int height) { Wm("minsize", width, height); }
         public void MaxSize(int width, int height) { Wm("maxsize", width, height); }
@@ -414,10 +424,49 @@ namespace PSTkUI
         }
 
         // Moves to the center of the screen, or of the parent window if a Toplevel has a visible one.
+        // Shows the window if it is not visible yet.
         public void Center()
         {
-            if (Master != null && Master.WinfoToplevel().WinfoViewable()) { App.Call("::tk::PlaceWindow", Path, "widget", Master.WinfoToplevel()); }
-            else { App.Call("::tk::PlaceWindow", Path); }
+            if (!WinfoViewable())
+            {
+                Withdraw();
+                UpdateIdleTasks();
+                // Move the window before showing it, so that it does not jump.
+                if (requestedSize.Success) { MoveToCenter(TclValue.ToInt(requestedSize.Groups[1].Value), TclValue.ToInt(requestedSize.Groups[2].Value)); }
+                else { MoveToCenter(WinfoReqWidth(), WinfoReqHeight()); }
+                Deiconify();
+            }
+            UpdateIdleTasks();
+            // The size may turn out differently, for example because of MinSize().
+            if (WinfoViewable()) { MoveToCenter(WinfoWidth(), WinfoHeight()); }
+            // Tk only moves the window when it is idle, and forgets about it if Windows redraws the frame before that.
+            UpdateIdleTasks();
+        }
+
+        // Tk has ::tk::PlaceWindow for this, but it ignores the size given to Geometry() and overwrites the one given to MaxSize().
+        private void MoveToCenter(int width, int height)
+        {
+            TkWidget parent = Master == null ? null : Master.WinfoToplevel();
+            // The desktop may consist of several screens.
+            int left = WinfoInt("vrootx"), top = WinfoInt("vrooty");
+            int x, y;
+            // WSL reports a position far outside the desktop until it has placed a new window.
+            if (parent != null && parent.WinfoViewable() && parent.WinfoRootX() + parent.WinfoWidth() > left && parent.WinfoRootY() + parent.WinfoHeight() > top)
+            {
+                // Stay on the desktop.
+                x = Math.Min(parent.WinfoRootX() + (parent.WinfoWidth() - width) / 2, left + WinfoInt("vrootwidth") - width);
+                y = Math.Min(parent.WinfoRootY() + (parent.WinfoHeight() - height) / 2, top + WinfoInt("vrootheight") - height);
+                x = Math.Max(x, left);
+                // The menu bar of macOS covers the top of the screen.
+                y = Math.Max(y, App.Call("tk", "windowingsystem") == "aqua" ? Math.Max(top, 22) : top);
+            }
+            else
+            {
+                // Keep the title bar on the screen if the window is larger.
+                x = Math.Max((WinfoScreenWidth() - width) / 2, 0);
+                y = Math.Max((WinfoScreenHeight() - height) / 2, 0);
+            }
+            Wm("geometry", String.Format(CultureInfo.InvariantCulture, "+{0}+{1}", x, y));
         }
     }
 

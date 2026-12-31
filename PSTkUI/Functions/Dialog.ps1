@@ -13,6 +13,30 @@ function Invoke-WithDialogParent([PSTkUI.TkWidget]$Parent, [scriptblock]$Action)
     finally { $root.Destroy() }
 }
 
+# Shows a window that is ready but still hidden, and waits until it is closed. Focus is the widget that receives the keys.
+function Wait-DialogWindow([PSTkUI.TkWindow]$Window, [PSTkUI.TkWidget]$Owner, [PSTkUI.TkWidget]$Focus) {
+    $ownerWindow = $Owner.WinfoToplevel()
+    # A window that is transient for a hidden parent would be hidden as well.
+    if ($ownerWindow.WinfoViewable()) {
+        $Window.Transient($ownerWindow)
+        # If the parent has only just appeared, Tk creates the window again on Windows, and sometimes leaves it hidden.
+        # Nothing would respond anymore because of the grab.
+        if ($script:OnWindows) {
+            $Window.Bind('<Unmap>', {
+                    if ($Window.State() -eq 'withdrawn' -and $ownerWindow.WinfoViewable()) {
+                        $Window.Deiconify()
+                        $Focus.FocusForce()
+                    }
+                })
+        }
+    }
+    $Window.Center()
+    $Window.Lift()
+    $Window.GrabSet()
+    $Focus.FocusForce()
+    $Owner.WaitWindow($Window)
+}
+
 # Turns a dictionary of options into an array of Tcl arguments.
 function ConvertTo-TkArgument([string]$Command, [System.Collections.IDictionary]$Options) {
     $words = @($Command)
@@ -324,14 +348,7 @@ function Show-TkInputDialog {
             $window.Bind('<Return>', $accept)
             $window.Bind('<Escape>', $cancel)
 
-            # A window that is transient for a hidden parent would be hidden as well.
-            if ($Owner.WinfoToplevel().WinfoViewable()) { $window.Transient($Owner.WinfoToplevel()) }
-            $window.Center()
-            $window.Deiconify()
-            $window.Lift()
-            $window.GrabSet()
-            $entry.FocusForce()
-            $Owner.WaitWindow($window)
+            Wait-DialogWindow $window $Owner $entry
             if ($null -ne $state.Value) { $state.Value }
         }
     }
