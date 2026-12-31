@@ -14,13 +14,13 @@ PSTkUI で GUI を作る方法を、最初のウィンドウから順に説明�
 
 ## 準備
 
-[README の手順](../README.ja.md#使い始める)で `PSTkUI` フォルダーをコピーすると、次の 1 行で使えるようになります。
+[README の手順](../README.ja.md#インストール)でインストールすると、次の 1 行で使えるようになります。
 
 ```powershell
 Import-Module PSTkUI
 ```
 
-コピーせずに使う場合は、`Import-Module C:\Tools\PSTkUI` のようにフォルダーの場所を指定します。以降の例では、この行を省略します。
+インストールせずに使う場合は、`Import-Module C:\Tools\PSTkUI` のように `PSTkUI` フォルダーの場所を指定します。以降の例では、この行を省略します。
 
 > **Windows PowerShell 5.1 を使う場合**: 日本語を含むスクリプトは「UTF-8 (BOM 付き)」で保存してください。BOM がないと文字化けします。
 

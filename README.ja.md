@@ -18,10 +18,46 @@ PowerShell から Tk を使って GUI を作るモジュールです。Python �
 | Linux (ARM64) | 同上 | 未確認 |
 | macOS 11 以降 (Intel、Apple シリコン) | PowerShell 7.x | 未確認 |
 
+## インストール
+
+[PowerShell ギャラリー](https://www.powershellgallery.com/packages/PSTkUI)からインストールします。管理者権限は不要です。
+
+PowerShell 7.4 以降:
+
+```powershell
+Install-PSResource PSTkUI
+```
+
+Windows PowerShell 5.1 と、7.3 以前の PowerShell 7:
+
+```powershell
+Install-Module PSTkUI -Scope CurrentUser
+```
+
+リポジトリ `PSGallery` を信頼するか確認されたら、`Y` を入力してください。Windows PowerShell 5.1 では、最初に NuGet プロバイダーのインストールも確認されることがあります。その場合も `Y` を入力します。
+
+新しい版への更新には、それぞれ `Update-PSResource PSTkUI` と `Update-Module PSTkUI` を使います。
+
+Windows PowerShell 5.1 でスクリプトの実行が禁止されている場合は、次のコマンドで許可します。
+
+```powershell
+Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
+```
+
+### ギャラリーを使わない場合
+
+このリポジトリの `PSTkUI` フォルダーを、次の場所にコピーします。コピーせずに `Import-Module ./PSTkUI` のように場所を指定して読み込むこともできます。
+
+| 版 | コピー先 |
+|---|---|
+| PowerShell 7.x (Windows) | `ドキュメント\PowerShell\Modules` |
+| PowerShell 7.x (Linux、macOS) | `~/.local/share/powershell/Modules` |
+| Windows PowerShell 5.1 | `ドキュメント\WindowsPowerShell\Modules` |
+
 ## 使い始める
 
 ```powershell
-Import-Module ./PSTkUI
+Import-Module PSTkUI
 
 $root = New-Tk -Title 'Hello' -Geometry '300x120'
 $name = New-TkStringVar '世界'
@@ -34,25 +70,11 @@ New-TtkButton $root -Text 'あいさつ' -Command {
 Start-TkMainLoop $root
 ```
 
-いつでも `Import-Module PSTkUI` で使えるようにするには、`PSTkUI` フォルダーを次の場所にコピーします。
-
-| 版 | コピー先 |
-|---|---|
-| PowerShell 7.x (Windows) | `ドキュメント\PowerShell\Modules` |
-| PowerShell 7.x (Linux、macOS) | `~/.local/share/powershell/Modules` |
-| Windows PowerShell 5.1 | `ドキュメント\WindowsPowerShell\Modules` |
-
-Windows PowerShell 5.1 でスクリプトの実行が禁止されている場合は、次のコマンドで許可します。
-
-```powershell
-Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
-```
-
 部品の種類、配置、イベント、ダイアログなどの使い方は、[使い方ガイド](docs/guide.ja.md)で例を挙げて説明しています。
 
 ## Out-GridView の代わりに使う
 
-`Out-TkGridView` は、`Out-GridView` に相当するコマンドです。Linux と macOS でも動きます。
+`Out-TkGridView` (0.2.0 以降) は、`Out-GridView` に相当するコマンドです。Linux と macOS でも動きます。
 
 ```powershell
 Get-Process | Out-TkGridView                                          # 表で見る

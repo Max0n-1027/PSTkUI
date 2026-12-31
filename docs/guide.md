@@ -14,13 +14,13 @@ This guide explains how to build GUIs with PSTkUI, starting with your first wind
 
 ## Setup
 
-After copying the `PSTkUI` folder as described in the [README](../README.md#getting-started), this line is all you need.
+After installing the module as described in the [README](../README.md#installation), this line is all you need.
 
 ```powershell
 Import-Module PSTkUI
 ```
 
-To use the module without copying it, give the location of the folder, as in `Import-Module C:\Tools\PSTkUI`. The examples below omit this line.
+To use the module without installing it, give the location of the `PSTkUI` folder, as in `Import-Module C:\Tools\PSTkUI`. The examples below omit this line.
 
 > **On Windows PowerShell 5.1**: Save scripts that contain characters such as `é` or `日` as "UTF-8 with BOM". Without the BOM, these characters are garbled.
 

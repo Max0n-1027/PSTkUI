@@ -18,10 +18,46 @@ Build GUIs from PowerShell with Tk, in the style of Python's tkinter.
 | Linux (ARM64) | Same as above | Not yet |
 | macOS 11 or later (Intel, Apple silicon) | PowerShell 7.x | Not yet |
 
+## Installation
+
+Install the module from the [PowerShell Gallery](https://www.powershellgallery.com/packages/PSTkUI). You do not need administrator rights.
+
+PowerShell 7.4 or later:
+
+```powershell
+Install-PSResource PSTkUI
+```
+
+Windows PowerShell 5.1, and PowerShell 7 up to 7.3:
+
+```powershell
+Install-Module PSTkUI -Scope CurrentUser
+```
+
+Enter `Y` when asked whether to trust the repository `PSGallery`. Windows PowerShell 5.1 may first ask to install the NuGet provider. Enter `Y` there as well.
+
+To update to a new version, use `Update-PSResource PSTkUI` or `Update-Module PSTkUI`, respectively.
+
+If Windows PowerShell 5.1 does not allow running scripts, enable them with this command.
+
+```powershell
+Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
+```
+
+### Without the gallery
+
+Copy the `PSTkUI` folder of this repository to one of these locations. You can also load it without copying it by giving its location, as in `Import-Module ./PSTkUI`.
+
+| Version | Location |
+|---|---|
+| PowerShell 7.x (Windows) | `Documents\PowerShell\Modules` |
+| PowerShell 7.x (Linux, macOS) | `~/.local/share/powershell/Modules` |
+| Windows PowerShell 5.1 | `Documents\WindowsPowerShell\Modules` |
+
 ## Getting started
 
 ```powershell
-Import-Module ./PSTkUI
+Import-Module PSTkUI
 
 $root = New-Tk -Title 'Hello' -Geometry '300x120'
 $name = New-TkStringVar 'world'
@@ -34,25 +70,11 @@ New-TtkButton $root -Text 'Greet' -Command {
 Start-TkMainLoop $root
 ```
 
-To make `Import-Module PSTkUI` work from anywhere, copy the `PSTkUI` folder to one of these locations.
-
-| Version | Location |
-|---|---|
-| PowerShell 7.x (Windows) | `Documents\PowerShell\Modules` |
-| PowerShell 7.x (Linux, macOS) | `~/.local/share/powershell/Modules` |
-| Windows PowerShell 5.1 | `Documents\WindowsPowerShell\Modules` |
-
-If Windows PowerShell 5.1 does not allow running scripts, enable them with this command.
-
-```powershell
-Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
-```
-
 The [guide](docs/guide.md) explains widgets, layout, events, dialogs and more, with examples.
 
 ## An alternative to Out-GridView
 
-`Out-TkGridView` corresponds to `Out-GridView`, and also works on Linux and macOS.
+`Out-TkGridView` (0.2.0 or later) corresponds to `Out-GridView`, and also works on Linux and macOS.
 
 ```powershell
 Get-Process | Out-TkGridView                                          # View in a table
