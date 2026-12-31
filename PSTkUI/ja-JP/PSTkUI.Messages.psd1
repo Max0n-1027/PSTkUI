@@ -17,4 +17,12 @@
     InputDialogTitle        = '入力'
     ButtonOK                = 'OK'
     ButtonCancel            = 'キャンセル'
+    GridFilter              = '絞り込み'
+    GridStatus              = '{1} 件中 {0} 件'
+    GridCopy                = 'コピー'
+    GridSelectAll           = 'すべて選択'
+    GridColumns             = '表示する列'
+    GridValue               = '値'
+    GridType                = '型'
+    GridFormattedInput      = 'Out-TkGridView は Format-Table などの書式設定コマンドの出力を表示できません。書式設定コマンドを外してください。'
 }

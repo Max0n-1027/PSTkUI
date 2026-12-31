@@ -82,14 +82,14 @@ Test-Case 'Dialogs that Tk draws itself are localized' {
 
 # PowerShell caches help for the whole session, so each language needs its own process.
 Test-Case 'Get-Help is available in every language and falls back to English' {
-    foreach ($case in @('ja-JP', 58), @('en-US', 0), @('fr-FR', 0)) {
+    foreach ($case in @('ja-JP', 59), @('en-US', 0), @('fr-FR', 0)) {
         $result = Invoke-NewProcess @"
 [Threading.Thread]::CurrentThread.CurrentUICulture = '$($case[0])'
 `$help = Get-Command -Module PSTkUI | ForEach-Object { Get-Help `$_.Name -Full }
 @(`$help | Where-Object { `$_.Synopsis -and `$_.description -and `$_.syntax }).Count
 @(`$help | Where-Object { `$_.Synopsis -match '$japanese' -and (`$_.description | Out-String) -match '$japanese' }).Count
 "@
-        Assert-Equal @($case[0], $result.Output) @($case[0], "58|$($case[1])")
+        Assert-Equal @($case[0], $result.Output) @($case[0], "59|$($case[1])")
     }
 }
 

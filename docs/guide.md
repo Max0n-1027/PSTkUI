@@ -372,6 +372,7 @@ Start-TkMainLoop $root
 - Read a single cell with `$tree.Set($id, 'Stock')` and write it with `$tree.Set($id, 'Stock', 10)`. The value you read is a string.
 - To build a tree, pass the ID of the parent row as the first argument of `Insert()`. In this case, set `-Show` to `'tree headings'` and give the name of the item as `text`.
 - [05-ProcessViewer.ps1](../examples/05-ProcessViewer.ps1) shows how to filter and sort.
+- To simply view the output of a command in a table, use [`Out-TkGridView`](#viewing-and-selecting-objects-in-a-table).
 
 ### Canvas
 
@@ -458,6 +459,7 @@ To change an entry later, use its number, starting at 0, as in `$file.EntryConfi
 | `Show-TkSaveFileDialog` | The path to save to |
 | `Show-TkDirectoryDialog` | The path of the folder |
 | `Show-TkColorDialog` | The color in the form `'#1f6feb'` |
+| `Out-TkGridView -PassThru` | The objects selected in a table ([details](#viewing-and-selecting-objects-in-a-table)) |
 
 Dialogs return nothing when they are cancelled (`Show-TkMessageBox` returns `'cancel'`). Check the result with `if` before using it.
 
@@ -472,6 +474,35 @@ if ($path) { Get-Content -LiteralPath $path -TotalCount 5 }
 ```
 
 Dialogs also work on their own, without calling `New-Tk`. This makes them useful for choosing a file in an ordinary script.
+
+### Viewing and selecting objects in a table
+
+`Out-TkGridView` shows the output of a command in a table. It is used like `Out-GridView` on Windows, and also works on Linux and macOS.
+
+```powershell
+# Only view. The next line runs while the window stays open
+Get-Process | Out-TkGridView
+
+# Let the user choose. Waits until the window is closed
+$files = Get-ChildItem -File | Out-TkGridView -Title 'Choose files' -PassThru
+foreach ($file in $files) { Write-Host "$($file.Name): $($file.Length) bytes" }
+```
+
+![A table of files, filtered by "log", with two of them selected](images/en/grid.png)
+
+`-PassThru` adds an OK button and returns the selected objects themselves. To let the user choose only one, use `-OutputMode Single`.
+
+| To | Do this |
+|---|---|
+| Filter | Type words into the field at the top. Only rows that contain all of them remain. |
+| Filter by one column | Put the name of the column and a colon in front, as in `Name:log`. |
+| Filter by a phrase with spaces | Put it in quotes, as in `"access log"`. |
+| Sort | Click a column heading. Click it again to reverse the order. |
+| Choose columns or copy rows | Right-click the table. Ctrl+C copies as well. Copied rows can be pasted into a spreadsheet. |
+
+- The columns are the same as in `Format-Table`. To see others, select them first, as in `Select-Object Name, Path`.
+- To show a table at the end of a script, add `-Wait`. Otherwise it may close together with the script.
+- The table appears after all objects have arrived.
 
 ## 9. Windows
 

@@ -33,7 +33,7 @@ else {
 # Import-PowerShellDataFile may be missing in a 5.1 session started from PowerShell 7, so do not use it.
 $script:WidgetData = & (Join-Path $PSScriptRoot 'Data\WidgetOption.ps1')
 
-foreach ($file in 'Core', 'Widget', 'Layout', 'Variable', 'Resource', 'Style', 'Dialog') {
+foreach ($file in 'Core', 'Widget', 'Layout', 'Variable', 'Resource', 'Style', 'Dialog', 'Grid') {
     . (Join-Path $PSScriptRoot "Functions\$file.ps1")
 }
 
@@ -41,6 +41,9 @@ foreach ($file in 'Core', 'Widget', 'Layout', 'Variable', 'Resource', 'Style', '
 $script:Pulse = { foreach ($i in 1) { } }
 $script:ErrorReporter = { param($ErrorRecord) Write-CallbackError $ErrorRecord }
 
-$ExecutionContext.SessionState.Module.OnRemove = { [PSTkUI.TkApp]::DestroyAll() }
+$ExecutionContext.SessionState.Module.OnRemove = {
+    [PSTkUI.TkApp]::DestroyAll()
+    foreach ($shell in $script:GridWindow.ToArray()) { Stop-GridWindow $shell }
+}
 
 # The exported functions are listed in FunctionsToExport in PSTkUI.psd1.

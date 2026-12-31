@@ -1,6 +1,6 @@
 ﻿@{
     RootModule           = 'PSTkUI.psm1'
-    ModuleVersion        = '0.1.0'
+    ModuleVersion        = '0.2.0'
     GUID                 = 'df445d93-14cb-4d33-8436-3e18093a1305'
     Author               = 'PSTkUI contributors'
     Copyright            = '(c) 2026 PSTkUI contributors. MIT License.'
@@ -17,7 +17,7 @@
         'New-TkPhotoImage', 'New-TkFont', 'Get-TkFont'
         'Set-TtkStyle', 'Get-TtkTheme', 'Set-TtkTheme'
         'Show-TkMessageBox', 'Show-TkOpenFileDialog', 'Show-TkSaveFileDialog'
-        'Show-TkDirectoryDialog', 'Show-TkColorDialog', 'Show-TkInputDialog'
+        'Show-TkDirectoryDialog', 'Show-TkColorDialog', 'Show-TkInputDialog', 'Out-TkGridView'
         'New-TkButton', 'New-TkCanvas', 'New-TkCheckbutton', 'New-TkEntry', 'New-TkFrame', 'New-TkLabel'
         'New-TkLabelFrame', 'New-TkListbox', 'New-TkMenu', 'New-TkMenubutton', 'New-TkMessage', 'New-TkPanedWindow'
         'New-TkRadiobutton', 'New-TkScale', 'New-TkScrollbar', 'New-TkSpinbox', 'New-TkText', 'New-TkToplevel'
@@ -28,7 +28,7 @@
     )
     PrivateData          = @{
         PSData = @{
-            Tags       = @('GUI', 'Tk', 'Tcl', 'tkinter', 'Windows', 'Linux', 'MacOS', 'PSEdition_Desktop', 'PSEdition_Core')
+            Tags       = @('GUI', 'Tk', 'Tcl', 'tkinter', 'Out-GridView', 'Windows', 'Linux', 'MacOS', 'PSEdition_Desktop', 'PSEdition_Core')
             LicenseUri = 'https://github.com/Max0n-1027/PSTkUI/blob/master/LICENSE'
             ProjectUri = 'https://github.com/Max0n-1027/PSTkUI'
         }

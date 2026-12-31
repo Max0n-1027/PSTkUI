@@ -23,6 +23,7 @@ $answers = @{
     'Show-TkSaveFileDialog'  = { Join-Path $folder 'new.txt' }
     'Show-TkDirectoryDialog' = { $folder }
     'Show-TkColorDialog'     = { '#1f6feb' }
+    'Out-TkGridView'         = { if ($PassThru) { $InputObject } }
 }
 $shown = New-Object System.Collections.ArrayList
 foreach ($name in $answers.Keys) {
@@ -50,15 +51,19 @@ function Get-VisibleButton($Widget) {
 }
 
 function Invoke-AllButtons($Root) {
-    # Answers the windows opened by the buttons.
-    $null = $Root.After(400, {
-            foreach ($window in @($Root.WinfoChildren() | Where-Object { $_ -is [PSTkUI.TkToplevel] })) {
-                $window.WinfoChildren() | Where-Object { $_ -is [PSTkUI.TkEntry] } | ForEach-Object { $_.Set('answer') }
-                Get-VisibleButton $window | ForEach-Object { $null = $_.Invoke() }
-            }
-        })
+    # Answers the windows opened by the buttons, which may take a while to appear on a busy computer.
+    $timer = @{}
+    $answer = {
+        foreach ($window in @($Root.WinfoChildren() | Where-Object { $_ -is [PSTkUI.TkToplevel] })) {
+            $window.WinfoChildren() | Where-Object { $_ -is [PSTkUI.TkEntry] } | ForEach-Object { $_.Set('answer') }
+            Get-VisibleButton $window | ForEach-Object { $null = $_.Invoke() }
+        }
+        if ($Root.WinfoExists()) { $timer.Id = $Root.After(200, $answer) }
+    }
+    $timer.Id = $Root.After(400, $answer)
     $Root.Update()
     foreach ($button in @(Get-VisibleButton $Root)) { if ($Root.WinfoExists()) { $null = $button.Invoke() } }
+    if ($Root.WinfoExists()) { $Root.AfterCancel($timer.Id) }
 }
 
 # Replaces Start-TkMainLoop to operate the window and close it.
@@ -110,7 +115,7 @@ try {
         }
     }
     Test-Case 'The dialogs in the guides were shown' {
-        foreach ($name in 'Show-TkMessageBox', 'Show-TkOpenFileDialog') { Assert-True ($shown -contains $name) $name }
+        foreach ($name in 'Show-TkMessageBox', 'Show-TkOpenFileDialog', 'Out-TkGridView') { Assert-True ($shown -contains $name) $name }
     }
 }
 finally {
@@ -140,7 +145,7 @@ Test-Case 'All functions and links in the guides exist' {
         [regex]::Matches($body, '(?m)^#+ (.+)$') | ForEach-Object { ($_.Groups[1].Value.ToLowerInvariant() -replace '[^\p{L}\p{M}\p{N} _-]', '') -replace ' ', '-' }
     }
     foreach ($file in $guides.Keys) {
-        foreach ($match in [regex]::Matches($guides[$file], '\b(New|Set|Get|Show|Start|Connect)-(Tk|Ttk)\w+')) {
+        foreach ($match in [regex]::Matches($guides[$file], '\b(New|Set|Get|Show|Start|Connect|Out)-(Tk|Ttk)\w+')) {
             Assert-True (Get-Command $match.Value -Module PSTkUI -ErrorAction SilentlyContinue) "$file : $($match.Value)"
         }
         foreach ($match in [regex]::Matches($guides[$file], '\]\((?!https?:)([^)#]*)#?([^)]*)\)')) {

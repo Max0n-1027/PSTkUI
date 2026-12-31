@@ -50,6 +50,23 @@ Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
 
 The [guide](docs/guide.md) explains widgets, layout, events, dialogs and more, with examples.
 
+## An alternative to Out-GridView
+
+`Out-TkGridView` corresponds to `Out-GridView`, and also works on Linux and macOS.
+
+```powershell
+Get-Process | Out-TkGridView                                          # View in a table
+$files = Get-ChildItem | Out-TkGridView -Title 'Select' -PassThru     # Get the selected objects
+```
+
+![A table to filter and select files](docs/images/en/grid.png)
+
+It has the same parameters (`-Title`, `-Wait`, `-OutputMode`, `-PassThru`), and also filters, sorts, hides columns and copies rows. These are the differences:
+
+- The table appears after all objects have arrived.
+- There is no "Add criteria". Instead, type the name of a column into the filter, as in `Name:power`.
+- Columns that only contain numbers are sorted as numbers, even if they are strings from a CSV file.
+
 ## Coming from tkinter
 
 | tkinter | PSTkUI |
@@ -96,7 +113,7 @@ When a script block passed to `Bind` returns `'break'`, the default behavior tha
 
 ## Languages
 
-Messages, the buttons of `Show-TkInputDialog` and `Get-Help` follow the display language of PowerShell (`$PSUICulture`). Languages other than English and Japanese fall back to English.
+Messages, the windows of `Show-TkInputDialog` and `Out-TkGridView`, and `Get-Help` follow the display language of PowerShell (`$PSUICulture`). Languages other than English and Japanese fall back to English.
 
 To choose the language of the messages, set it at the beginning of your script.
 

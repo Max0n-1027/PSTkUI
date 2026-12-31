@@ -300,5 +300,29 @@ OK ボタンだけの場合 (-Type を省略した場合) は何も返しませ�
             }
             Example     = @('$name = Show-TkInputDialog ''名前を入力してください''')
         }
+        'Out-TkGridView'         = @{
+            Synopsis    = 'オブジェクトを、絞り込みと並べ替えができる表に表示します。Out-GridView に相当し、すべての環境で使えます。'
+            Description = @'
+表示する列は Format-Table と同じです。ウィンドウは、すべてのオブジェクトが届いてから表示されます。
+既定では、ウィンドウを開いたまま次の処理に進みます。PowerShell を終了するとウィンドウも閉じます。
+-PassThru、-OutputMode、-Wait のいずれかを付けると、ウィンドウが閉じられるまで待ちます。
+絞り込みの欄に単語を入力すると、すべての単語を含む行だけが残ります。'Name:power' のように書くと Name 列だけを探し、
+引用符で囲むと空白を含む語句を探せます。列の見出しをクリックすると、その列で並べ替えます。
+表を右クリックすると、行のコピーと、表示する列の選択ができます。コピーした行は表計算ソフトに貼り付けられます。
+'@
+            Parameter   = @{
+                InputObject = '表示するオブジェクト。通常はパイプラインから渡します。'
+                Title       = 'タイトルバーの文字列。既定は、実行したコマンドラインです。'
+                Wait        = 'ウィンドウが閉じられるまで待ちます。スクリプトの最後で使うと、終了と同時に閉じるのを防げます。'
+                OutputMode  = 'Single と Multiple では OK ボタンが付き、選んだオブジェクトを返します。None では表示だけを行います。'
+                PassThru    = '選んだオブジェクトを返します。-OutputMode Multiple と同じです。'
+                Parent      = '待つときの親ウィンドウ。省略すると最初に作ったウィンドウになります。'
+            }
+            Example     = @(
+                'Get-Process | Out-TkGridView'
+                'Get-Service | Out-TkGridView -Title ''再起動するサービス'' -PassThru | Restart-Service'
+                '$file = Get-ChildItem *.log | Out-TkGridView -OutputMode Single'
+            )
+        }
     }
 }

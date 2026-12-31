@@ -489,7 +489,7 @@ namespace PSTkUI
         }
 
         // Runs a script block with $_ (first argument) and $this (widget) set, and returns its last output.
-        private static object InvokeScript(ScriptBlock script, object self, object[] arguments)
+        internal static object InvokeScript(ScriptBlock script, object self, object[] arguments)
         {
             List<PSVariable> variables = new List<PSVariable>();
             variables.Add(new PSVariable("_", arguments.Length > 0 ? arguments[0] : null));

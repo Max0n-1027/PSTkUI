@@ -372,6 +372,7 @@ Start-TkMainLoop $root
 - 1 つのセルは `$tree.Set($id, 'Stock')` で読み、`$tree.Set($id, 'Stock', 10)` で書きます。読み取った値は文字列です。
 - `Insert()` の最初の引数に親の行の ID を渡すと、ツリーになります。このとき `-Show` は `'tree headings'` にし、項目名は `text` で指定します。
 - 絞り込みと並べ替えの例は [05-ProcessViewer.ps1](../examples/05-ProcessViewer.ps1) にあります。
+- コマンドの結果を表で見るだけなら、[`Out-TkGridView`](#オブジェクトを表で見る選ぶ) が簡単です。
 
 ### Canvas
 
@@ -458,6 +459,7 @@ Start-TkMainLoop $root
 | `Show-TkSaveFileDialog` | 保存先のパス |
 | `Show-TkDirectoryDialog` | フォルダーのパス |
 | `Show-TkColorDialog` | `'#1f6feb'` 形式の色 |
+| `Out-TkGridView -PassThru` | 表で選んだオブジェクト ([説明](#オブジェクトを表で見る選ぶ)) |
 
 ダイアログを取り消すと、何も返しません (`Show-TkMessageBox` では `'cancel'` を返します)。`if` で確認してから使ってください。
 
@@ -472,6 +474,35 @@ if ($path) { Get-Content -LiteralPath $path -TotalCount 5 }
 ```
 
 ダイアログは、`New-Tk` を呼ばなくても単独で使えます。普通のスクリプトで、ファイルを選んでもらうときにも便利です。
+
+### オブジェクトを表で見る、選ぶ
+
+`Out-TkGridView` は、コマンドの結果を表に表示します。Windows の `Out-GridView` と同じように使え、Linux と macOS でも動きます。
+
+```powershell
+# 見るだけ。ウィンドウを開いたまま次の行に進む
+Get-Process | Out-TkGridView
+
+# 選んでもらう。ウィンドウが閉じるまで待つ
+$files = Get-ChildItem -File | Out-TkGridView -Title 'ファイルを選んでください' -PassThru
+foreach ($file in $files) { Write-Host "$($file.Name): $($file.Length) バイト" }
+```
+
+![ファイルの一覧を「log」で絞り込み、2 件を選んだ表](images/ja/grid.png)
+
+`-PassThru` を付けると OK ボタンが現れ、選んだオブジェクトがそのまま返ります。1 つだけ選んでもらうには `-OutputMode Single` を使います。
+
+| 操作 | 方法 |
+|---|---|
+| 絞り込む | 上の欄に単語を入力します。空白で区切ると、すべてを含む行だけが残ります。 |
+| 1 つの列だけで絞り込む | `Name:log` のように、列名とコロンを付けます。 |
+| 空白を含む語句で絞り込む | `"access log"` のように引用符で囲みます。 |
+| 並べ替える | 列の見出しをクリックします。もう一度クリックすると逆順になります。 |
+| 列を選ぶ、行をコピーする | 表を右クリックします。Ctrl+C でもコピーでき、表計算ソフトに貼り付けられます。 |
+
+- 表示する列は `Format-Table` と同じです。ほかの列を見るには、`Select-Object Name, Path` のように先に選びます。
+- スクリプトの最後で見るだけの表を出すときは、`-Wait` を付けてください。付けないと、スクリプトの終了と同時に閉じることがあります。
+- 表は、すべてのオブジェクトが届いてから表示されます。
 
 ## 9. ウィンドウ
 

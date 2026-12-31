@@ -50,6 +50,23 @@ Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
 
 部品の種類、配置、イベント、ダイアログなどの使い方は、[使い方ガイド](docs/guide.ja.md)で例を挙げて説明しています。
 
+## Out-GridView の代わりに使う
+
+`Out-TkGridView` は、`Out-GridView` に相当するコマンドです。Linux と macOS でも動きます。
+
+```powershell
+Get-Process | Out-TkGridView                                          # 表で見る
+$files = Get-ChildItem | Out-TkGridView -Title '選択' -PassThru       # 選んだものを受け取る
+```
+
+![ファイルの一覧を絞り込んで選ぶ表](docs/images/ja/grid.png)
+
+パラメーター (`-Title`、`-Wait`、`-OutputMode`、`-PassThru`) と、絞り込み、並べ替え、列の選択、コピーの機能は同じです。次の点が異なります。
+
+- 表は、すべてのオブジェクトが届いてから表示されます。
+- 「条件の追加」はありません。代わりに、絞り込みの欄に `Name:power` のように列名を付けて入力します。
+- 数字だけの列は、CSV から読み込んだ文字列でも数値として並べ替えます。
+
 ## tkinter との対応
 
 | tkinter | PSTkUI |
@@ -96,7 +113,7 @@ Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
 
 ## 表示言語
 
-メッセージ、`Show-TkInputDialog` のボタン、`Get-Help` は、PowerShell の表示言語 (`$PSUICulture`) に従います。英語と日本語以外の言語では英語になります。
+メッセージ、`Show-TkInputDialog` と `Out-TkGridView` の画面、`Get-Help` は、PowerShell の表示言語 (`$PSUICulture`) に従います。英語と日本語以外の言語では英語になります。
 
 メッセージの言語を指定するには、スクリプトの最初で設定します。
 

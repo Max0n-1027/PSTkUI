@@ -5166,6 +5166,115 @@ $name.Value = &apos;新しい値&apos;</dev:code></command:example>
 </command:relatedLinks>
 </command:command>
 <command:command xmlns:maml="http://schemas.microsoft.com/maml/2004/10" xmlns:command="http://schemas.microsoft.com/maml/dev/command/2004/10" xmlns:dev="http://schemas.microsoft.com/maml/dev/2004/10">
+<command:details><command:name>Out-TkGridView</command:name><command:verb>Out</command:verb><command:noun>TkGridView</command:noun>
+<maml:description><maml:para>オブジェクトを、絞り込みと並べ替えができる表に表示します。Out-GridView に相当し、すべての環境で使えます。</maml:para></maml:description></command:details>
+<maml:description><maml:para>表示する列は Format-Table と同じです。ウィンドウは、すべてのオブジェクトが届いてから表示されます。</maml:para><maml:para>既定では、ウィンドウを開いたまま次の処理に進みます。PowerShell を終了するとウィンドウも閉じます。</maml:para><maml:para>-PassThru、-OutputMode、-Wait のいずれかを付けると、ウィンドウが閉じられるまで待ちます。</maml:para><maml:para>絞り込みの欄に単語を入力すると、すべての単語を含む行だけが残ります。&apos;Name:power&apos; のように書くと Name 列だけを探し、</maml:para><maml:para>引用符で囲むと空白を含む語句を探せます。列の見出しをクリックすると、その列で並べ替えます。</maml:para><maml:para>表を右クリックすると、行のコピーと、表示する列の選択ができます。コピーした行は表計算ソフトに貼り付けられます。</maml:para></maml:description>
+<command:syntax>
+<command:syntaxItem><maml:name>Out-TkGridView</maml:name>
+<command:parameter required="false" variableLength="false" globbing="false" pipelineInput="False" position="0" aliases="none">
+<maml:name>Title</maml:name>
+<command:parameterValue required="true" variableLength="false">String</command:parameterValue>
+</command:parameter>
+<command:parameter required="false" variableLength="false" globbing="false" pipelineInput="True (ByValue)" position="named" aliases="none">
+<maml:name>InputObject</maml:name>
+<command:parameterValue required="true" variableLength="false">PSObject</command:parameterValue>
+</command:parameter>
+<command:parameter required="false" variableLength="false" globbing="false" pipelineInput="False" position="named" aliases="none">
+<maml:name>PassThru</maml:name>
+</command:parameter>
+<command:parameter required="false" variableLength="false" globbing="false" pipelineInput="False" position="named" aliases="none">
+<maml:name>Parent</maml:name>
+<command:parameterValue required="true" variableLength="false">TkWidget</command:parameterValue>
+</command:parameter>
+</command:syntaxItem>
+<command:syntaxItem><maml:name>Out-TkGridView</maml:name>
+<command:parameter required="false" variableLength="false" globbing="false" pipelineInput="False" position="0" aliases="none">
+<maml:name>Title</maml:name>
+<command:parameterValue required="true" variableLength="false">String</command:parameterValue>
+</command:parameter>
+<command:parameter required="false" variableLength="false" globbing="false" pipelineInput="True (ByValue)" position="named" aliases="none">
+<maml:name>InputObject</maml:name>
+<command:parameterValue required="true" variableLength="false">PSObject</command:parameterValue>
+</command:parameter>
+<command:parameter required="false" variableLength="false" globbing="false" pipelineInput="False" position="named" aliases="none">
+<maml:name>Wait</maml:name>
+</command:parameter>
+<command:parameter required="false" variableLength="false" globbing="false" pipelineInput="False" position="named" aliases="none">
+<maml:name>Parent</maml:name>
+<command:parameterValue required="true" variableLength="false">TkWidget</command:parameterValue>
+</command:parameter>
+</command:syntaxItem>
+<command:syntaxItem><maml:name>Out-TkGridView</maml:name>
+<command:parameter required="false" variableLength="false" globbing="false" pipelineInput="False" position="0" aliases="none">
+<maml:name>Title</maml:name>
+<command:parameterValue required="true" variableLength="false">String</command:parameterValue>
+</command:parameter>
+<command:parameter required="false" variableLength="false" globbing="false" pipelineInput="True (ByValue)" position="named" aliases="none">
+<maml:name>InputObject</maml:name>
+<command:parameterValue required="true" variableLength="false">PSObject</command:parameterValue>
+</command:parameter>
+<command:parameter required="false" variableLength="false" globbing="false" pipelineInput="False" position="named" aliases="none">
+<maml:name>OutputMode</maml:name>
+<command:parameterValueGroup><command:parameterValue required="false" variableLength="false">None</command:parameterValue><command:parameterValue required="false" variableLength="false">Single</command:parameterValue><command:parameterValue required="false" variableLength="false">Multiple</command:parameterValue></command:parameterValueGroup>
+</command:parameter>
+<command:parameter required="false" variableLength="false" globbing="false" pipelineInput="False" position="named" aliases="none">
+<maml:name>Parent</maml:name>
+<command:parameterValue required="true" variableLength="false">TkWidget</command:parameterValue>
+</command:parameter>
+</command:syntaxItem>
+</command:syntax>
+<command:parameters>
+<command:parameter required="false" variableLength="false" globbing="false" pipelineInput="True (ByValue)" position="named" aliases="none">
+<maml:name>InputObject</maml:name>
+<maml:description><maml:para>表示するオブジェクト。通常はパイプラインから渡します。</maml:para></maml:description>
+<command:parameterValue required="true" variableLength="false">PSObject</command:parameterValue>
+<dev:type><maml:name>System.Management.Automation.PSObject</maml:name></dev:type>
+</command:parameter>
+<command:parameter required="false" variableLength="false" globbing="false" pipelineInput="False" position="0" aliases="none">
+<maml:name>Title</maml:name>
+<maml:description><maml:para>タイトルバーの文字列。既定は、実行したコマンドラインです。</maml:para></maml:description>
+<command:parameterValue required="true" variableLength="false">String</command:parameterValue>
+<dev:type><maml:name>System.String</maml:name></dev:type>
+</command:parameter>
+<command:parameter required="false" variableLength="false" globbing="false" pipelineInput="False" position="named" aliases="none">
+<maml:name>Wait</maml:name>
+<maml:description><maml:para>ウィンドウが閉じられるまで待ちます。スクリプトの最後で使うと、終了と同時に閉じるのを防げます。</maml:para></maml:description>
+<dev:type><maml:name>System.Management.Automation.SwitchParameter</maml:name></dev:type>
+</command:parameter>
+<command:parameter required="false" variableLength="false" globbing="false" pipelineInput="False" position="named" aliases="none">
+<maml:name>OutputMode</maml:name>
+<maml:description><maml:para>Single と Multiple では OK ボタンが付き、選んだオブジェクトを返します。None では表示だけを行います。</maml:para></maml:description>
+<command:parameterValueGroup><command:parameterValue required="false" variableLength="false">None</command:parameterValue><command:parameterValue required="false" variableLength="false">Single</command:parameterValue><command:parameterValue required="false" variableLength="false">Multiple</command:parameterValue></command:parameterValueGroup>
+<command:parameterValue required="true" variableLength="false">String</command:parameterValue>
+<dev:type><maml:name>System.String</maml:name></dev:type>
+</command:parameter>
+<command:parameter required="false" variableLength="false" globbing="false" pipelineInput="False" position="named" aliases="none">
+<maml:name>PassThru</maml:name>
+<maml:description><maml:para>選んだオブジェクトを返します。-OutputMode Multiple と同じです。</maml:para></maml:description>
+<dev:type><maml:name>System.Management.Automation.SwitchParameter</maml:name></dev:type>
+</command:parameter>
+<command:parameter required="false" variableLength="false" globbing="false" pipelineInput="False" position="named" aliases="none">
+<maml:name>Parent</maml:name>
+<maml:description><maml:para>待つときの親ウィンドウ。省略すると最初に作ったウィンドウになります。</maml:para></maml:description>
+<command:parameterValue required="true" variableLength="false">TkWidget</command:parameterValue>
+<dev:type><maml:name>PSTkUI.TkWidget</maml:name></dev:type>
+</command:parameter>
+</command:parameters>
+<command:returnValues>
+<command:returnValue><dev:type><maml:name>System.Object</maml:name></dev:type></command:returnValue>
+</command:returnValues>
+<command:examples>
+<command:example><maml:title>-------------------------- 1 --------------------------</maml:title>
+<dev:code>Get-Process | Out-TkGridView</dev:code></command:example>
+<command:example><maml:title>-------------------------- 2 --------------------------</maml:title>
+<dev:code>Get-Service | Out-TkGridView -Title &apos;再起動するサービス&apos; -PassThru | Restart-Service</dev:code></command:example>
+<command:example><maml:title>-------------------------- 3 --------------------------</maml:title>
+<dev:code>$file = Get-ChildItem *.log | Out-TkGridView -OutputMode Single</dev:code></command:example>
+</command:examples>
+<command:relatedLinks>
+</command:relatedLinks>
+</command:command>
+<command:command xmlns:maml="http://schemas.microsoft.com/maml/2004/10" xmlns:command="http://schemas.microsoft.com/maml/dev/command/2004/10" xmlns:dev="http://schemas.microsoft.com/maml/dev/2004/10">
 <command:details><command:name>Set-TkGrid</command:name><command:verb>Set</command:verb><command:noun>TkGrid</command:noun>
 <maml:description><maml:para>ウィジェットを表のマス目に配置します。tkinter の grid() に相当します。</maml:para></maml:description></command:details>
 <maml:description><maml:para>ウィンドウに合わせて行や列を伸ばすには、親の GridRowConfigure / GridColumnConfigure で weight を設定します。</maml:para></maml:description>

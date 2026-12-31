@@ -5166,6 +5166,115 @@ $name.Value = &apos;new value&apos;</dev:code></command:example>
 </command:relatedLinks>
 </command:command>
 <command:command xmlns:maml="http://schemas.microsoft.com/maml/2004/10" xmlns:command="http://schemas.microsoft.com/maml/dev/command/2004/10" xmlns:dev="http://schemas.microsoft.com/maml/dev/2004/10">
+<command:details><command:name>Out-TkGridView</command:name><command:verb>Out</command:verb><command:noun>TkGridView</command:noun>
+<maml:description><maml:para>Shows objects in a table that can be filtered and sorted. Equivalent of Out-GridView, on all platforms.</maml:para></maml:description></command:details>
+<maml:description><maml:para>The columns are the same as in Format-Table. The window appears after all objects have arrived.</maml:para><maml:para>By default, the command returns while the window stays open. The window closes when PowerShell exits.</maml:para><maml:para>With -PassThru, -OutputMode or -Wait, it waits until the window is closed.</maml:para><maml:para>Type words into the filter to show only the rows that contain all of them. &apos;Name:power&apos; only searches</maml:para><maml:para>the Name column, and quotes keep words together. Click a column heading to sort by it.</maml:para><maml:para>Right-click the table to copy rows or to choose the columns. Copied rows can be pasted into a spreadsheet.</maml:para></maml:description>
+<command:syntax>
+<command:syntaxItem><maml:name>Out-TkGridView</maml:name>
+<command:parameter required="false" variableLength="false" globbing="false" pipelineInput="False" position="0" aliases="none">
+<maml:name>Title</maml:name>
+<command:parameterValue required="true" variableLength="false">String</command:parameterValue>
+</command:parameter>
+<command:parameter required="false" variableLength="false" globbing="false" pipelineInput="True (ByValue)" position="named" aliases="none">
+<maml:name>InputObject</maml:name>
+<command:parameterValue required="true" variableLength="false">PSObject</command:parameterValue>
+</command:parameter>
+<command:parameter required="false" variableLength="false" globbing="false" pipelineInput="False" position="named" aliases="none">
+<maml:name>PassThru</maml:name>
+</command:parameter>
+<command:parameter required="false" variableLength="false" globbing="false" pipelineInput="False" position="named" aliases="none">
+<maml:name>Parent</maml:name>
+<command:parameterValue required="true" variableLength="false">TkWidget</command:parameterValue>
+</command:parameter>
+</command:syntaxItem>
+<command:syntaxItem><maml:name>Out-TkGridView</maml:name>
+<command:parameter required="false" variableLength="false" globbing="false" pipelineInput="False" position="0" aliases="none">
+<maml:name>Title</maml:name>
+<command:parameterValue required="true" variableLength="false">String</command:parameterValue>
+</command:parameter>
+<command:parameter required="false" variableLength="false" globbing="false" pipelineInput="True (ByValue)" position="named" aliases="none">
+<maml:name>InputObject</maml:name>
+<command:parameterValue required="true" variableLength="false">PSObject</command:parameterValue>
+</command:parameter>
+<command:parameter required="false" variableLength="false" globbing="false" pipelineInput="False" position="named" aliases="none">
+<maml:name>Wait</maml:name>
+</command:parameter>
+<command:parameter required="false" variableLength="false" globbing="false" pipelineInput="False" position="named" aliases="none">
+<maml:name>Parent</maml:name>
+<command:parameterValue required="true" variableLength="false">TkWidget</command:parameterValue>
+</command:parameter>
+</command:syntaxItem>
+<command:syntaxItem><maml:name>Out-TkGridView</maml:name>
+<command:parameter required="false" variableLength="false" globbing="false" pipelineInput="False" position="0" aliases="none">
+<maml:name>Title</maml:name>
+<command:parameterValue required="true" variableLength="false">String</command:parameterValue>
+</command:parameter>
+<command:parameter required="false" variableLength="false" globbing="false" pipelineInput="True (ByValue)" position="named" aliases="none">
+<maml:name>InputObject</maml:name>
+<command:parameterValue required="true" variableLength="false">PSObject</command:parameterValue>
+</command:parameter>
+<command:parameter required="false" variableLength="false" globbing="false" pipelineInput="False" position="named" aliases="none">
+<maml:name>OutputMode</maml:name>
+<command:parameterValueGroup><command:parameterValue required="false" variableLength="false">None</command:parameterValue><command:parameterValue required="false" variableLength="false">Single</command:parameterValue><command:parameterValue required="false" variableLength="false">Multiple</command:parameterValue></command:parameterValueGroup>
+</command:parameter>
+<command:parameter required="false" variableLength="false" globbing="false" pipelineInput="False" position="named" aliases="none">
+<maml:name>Parent</maml:name>
+<command:parameterValue required="true" variableLength="false">TkWidget</command:parameterValue>
+</command:parameter>
+</command:syntaxItem>
+</command:syntax>
+<command:parameters>
+<command:parameter required="false" variableLength="false" globbing="false" pipelineInput="True (ByValue)" position="named" aliases="none">
+<maml:name>InputObject</maml:name>
+<maml:description><maml:para>The objects to show. Usually they come from the pipeline.</maml:para></maml:description>
+<command:parameterValue required="true" variableLength="false">PSObject</command:parameterValue>
+<dev:type><maml:name>System.Management.Automation.PSObject</maml:name></dev:type>
+</command:parameter>
+<command:parameter required="false" variableLength="false" globbing="false" pipelineInput="False" position="0" aliases="none">
+<maml:name>Title</maml:name>
+<maml:description><maml:para>Text of the title bar. By default, it is the command line.</maml:para></maml:description>
+<command:parameterValue required="true" variableLength="false">String</command:parameterValue>
+<dev:type><maml:name>System.String</maml:name></dev:type>
+</command:parameter>
+<command:parameter required="false" variableLength="false" globbing="false" pipelineInput="False" position="named" aliases="none">
+<maml:name>Wait</maml:name>
+<maml:description><maml:para>Waits until the window is closed. Use it at the end of a script, which would close the window otherwise.</maml:para></maml:description>
+<dev:type><maml:name>System.Management.Automation.SwitchParameter</maml:name></dev:type>
+</command:parameter>
+<command:parameter required="false" variableLength="false" globbing="false" pipelineInput="False" position="named" aliases="none">
+<maml:name>OutputMode</maml:name>
+<maml:description><maml:para>Single and Multiple add an OK button, which returns the selected objects. None only shows them.</maml:para></maml:description>
+<command:parameterValueGroup><command:parameterValue required="false" variableLength="false">None</command:parameterValue><command:parameterValue required="false" variableLength="false">Single</command:parameterValue><command:parameterValue required="false" variableLength="false">Multiple</command:parameterValue></command:parameterValueGroup>
+<command:parameterValue required="true" variableLength="false">String</command:parameterValue>
+<dev:type><maml:name>System.String</maml:name></dev:type>
+</command:parameter>
+<command:parameter required="false" variableLength="false" globbing="false" pipelineInput="False" position="named" aliases="none">
+<maml:name>PassThru</maml:name>
+<maml:description><maml:para>Returns the selected objects. Same as -OutputMode Multiple.</maml:para></maml:description>
+<dev:type><maml:name>System.Management.Automation.SwitchParameter</maml:name></dev:type>
+</command:parameter>
+<command:parameter required="false" variableLength="false" globbing="false" pipelineInput="False" position="named" aliases="none">
+<maml:name>Parent</maml:name>
+<maml:description><maml:para>The parent window while waiting. If omitted, the first window created is used.</maml:para></maml:description>
+<command:parameterValue required="true" variableLength="false">TkWidget</command:parameterValue>
+<dev:type><maml:name>PSTkUI.TkWidget</maml:name></dev:type>
+</command:parameter>
+</command:parameters>
+<command:returnValues>
+<command:returnValue><dev:type><maml:name>System.Object</maml:name></dev:type></command:returnValue>
+</command:returnValues>
+<command:examples>
+<command:example><maml:title>-------------------------- 1 --------------------------</maml:title>
+<dev:code>Get-Process | Out-TkGridView</dev:code></command:example>
+<command:example><maml:title>-------------------------- 2 --------------------------</maml:title>
+<dev:code>Get-Service | Out-TkGridView -Title &apos;Services to restart&apos; -PassThru | Restart-Service</dev:code></command:example>
+<command:example><maml:title>-------------------------- 3 --------------------------</maml:title>
+<dev:code>$file = Get-ChildItem *.log | Out-TkGridView -OutputMode Single</dev:code></command:example>
+</command:examples>
+<command:relatedLinks>
+</command:relatedLinks>
+</command:command>
+<command:command xmlns:maml="http://schemas.microsoft.com/maml/2004/10" xmlns:command="http://schemas.microsoft.com/maml/dev/command/2004/10" xmlns:dev="http://schemas.microsoft.com/maml/dev/2004/10">
 <command:details><command:name>Set-TkGrid</command:name><command:verb>Set</command:verb><command:noun>TkGrid</command:noun>
 <maml:description><maml:para>Places widgets in the cells of a table. Equivalent of grid() in tkinter.</maml:para></maml:description></command:details>
 <maml:description><maml:para>To let rows or columns grow with the window, set weight with GridRowConfigure or GridColumnConfigure of the parent.</maml:para></maml:description>

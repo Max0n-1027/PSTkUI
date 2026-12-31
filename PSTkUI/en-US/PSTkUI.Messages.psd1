@@ -17,4 +17,12 @@
     InputDialogTitle        = 'Input'
     ButtonOK                = 'OK'
     ButtonCancel            = 'Cancel'
+    GridFilter              = 'Filter'
+    GridStatus              = '{0} of {1} items'
+    GridCopy                = 'Copy'
+    GridSelectAll           = 'Select all'
+    GridColumns             = 'Columns'
+    GridValue               = 'Value'
+    GridType                = 'Type'
+    GridFormattedInput      = 'Out-TkGridView cannot show the output of formatting commands such as Format-Table. Remove the formatting command.'
 }
